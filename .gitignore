@@ -1,0 +1,20 @@
+# Visual Studio temporäre Dateien
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Build-Ordner
+bin/
+obj/
+
+# VS Code Settings (falls du VS Code benutzt)
+.vscode/
+
+# Dateien, die du nicht hochladen musst
+*.exe
+*.dll
+*.pdb
+
+# Optional: lokale Konfigurationen
+appsettings.json
