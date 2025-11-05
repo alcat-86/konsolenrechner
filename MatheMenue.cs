@@ -4,13 +4,66 @@ using System;
 namespace Konsolenrechner_2._0
 {
     /// <summary>
-    /// Bietet das interaktive Mathemenü für den Konsolenrechner an.
+    /// Interaktive Menüklasse für mathematische Grundoperationen und erweiterte Funktionen.
     /// </summary>
     /// <remarks>
-    /// Die Klasse stellt ein Menü bereit, über das der Benutzer grundlegende
-    /// mathematische Operationen auswählen und ausführen kann. Ergebnisse
-    /// werden in die gemeinsam genutzte <see cref="HistoryManager"/>-Instanz
-    /// geschrieben.
+    /// Diese Klasse implementiert das Herzstück der mathematischen Benutzerinteraktion und stellt
+    /// eine umfassende Suite von Rechenoperationen zur Verfügung. Sie fungiert als primärer
+    /// Einstiegspunkt für alle mathematischen Aktivitäten der Anwendung.
+    /// 
+    /// **Funktionale Verantwortlichkeiten:**
+    /// - Präsentation aller verfügbaren mathematischen Operationen
+    /// - Benutzer-guided Eingabesammlung mit robuster Validierung
+    /// - Delegation mathematischer Berechnungen an Rechner.cs
+    /// - Automatische Protokollierung aller Ergebnisse in HistoryManager
+    /// - Integration wissenschaftlicher Funktionen über WissenschaftsMenue
+    /// - Konsistente UIHelper-basierte Benutzerführung
+    /// 
+    /// **Menü-Portfolio (11 Optionen):**
+    /// 1-6: **Grundrechenarten** - Addition, Subtraktion, Multiplikation, Division, Potenzierung, Wurzelziehen
+    /// 7: **Wissenschaftliches Untermenü** - Trigonometrie, Logarithmen, Fakultät, Prozentrechnung  
+    /// 8-9: **Historie-Management** - Anzeige und Löschung der Rechenhistorie
+    /// 10: **Navigation** - Rückkehr zum Hauptmenü mit Bestätigung
+    /// 11: **Wiederholung** - Wiederholung der letzten Berechnung (neueste Funktion)
+    /// 
+    /// **Erweiterte Eingabevalidierung:**
+    /// - Integer-Operationen: Grundrechenarten für exakte Ergebnisse
+    /// - Double-Operationen: Division und wissenschaftliche Funktionen
+    /// - Spezial-Validierung: Wurzeloperationen mit mathematischen Realitätsprüfungen
+    /// - Division-durch-Null-Schutz: Explizite Behandlung mit "undefined"-Protokollierung
+    /// 
+    /// **Fehlerbehandlung-Architektur:**
+    /// - ArgumentException: Bekannte mathematische Fehler (z.B. negative Fakultät)
+    /// - Exception: Allgemeiner Fallback für unerwartete Situationen  
+    /// - Logger.Default: Persistente Protokollierung aller Exception-Details
+    /// - Graceful Recovery: Menü bleibt nach Fehlern funktionsfähig
+    /// - Benutzer-Feedback: Verständliche Fehlermeldungen ohne technische Details
+    /// 
+    /// **Integration und Delegationspattern:**
+    /// - HistoryManager: Dependency Injection über Konstruktor für Testbarkeit
+    /// - EingabeHelper: Zentrale Validierung für numerische Eingaben
+    /// - UIHelper: Konsistente Ja/Nein-Abfragen und Menü-Navigation  
+    /// - WissenschaftsMenue: Delegation für erweiterte mathematische Funktionen
+    /// - Rechenwiederholung: Statische Integration für Wiederholungslogik
+    /// 
+    /// **Benutzerfreundlichkeits-Features:**
+    /// - Klare, beschreibende Menüoptionen mit mathematischer Notation
+    /// - Schritt-für-Schritt-Eingabeführung mit aussagekräftigen Prompts
+    /// - Automatische Ergebnisformatierung: "2 + 3 = 5"  
+    /// - Flexible Navigation: Weitermachen, Hauptmenü oder Programm beenden
+    /// - Wiederholungslogik: Schneller Zugriff auf vorherige Berechnungen
+    /// 
+    /// **Architektur-Evolution:**
+    /// - V1.0: Monolithische Implementierung in Program.cs
+    /// - V2.0: Extraktion in separate MatheMenue-Klasse für bessere Modularität
+    /// - V2.1: UIHelper-Integration für konsistente Benutzerinteraktionen
+    /// - V2.2: Wiederholungs-Funktionalität und erweiterte Fehlerbehandlung
+    /// - V2.3: Comprehensive Documentation und erweiterte Eingabevalidierung
+    /// 
+    /// Ursprünglich extrahiert: Oktober 2025 - Modularisierung aus Program.cs
+    /// Erweitert: Oktober 2025 - UIHelper-Integration und robuste Fehlerbehandlung  
+    /// Erweitert: November 2025 - Wiederholungs-Feature und GetLetzterEintrag()
+    /// Letzte Aktualisierung: November 2025 - Umfassende Dokumentation
     /// </remarks>
     public class MatheMenue
     {

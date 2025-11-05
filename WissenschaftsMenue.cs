@@ -4,8 +4,74 @@ using System;
 namespace Konsolenrechner_2._0
 {
     /// <summary>
-    /// Wissenschaftliches Untermenü für erweiterte Funktionen (Fakultät, Trigonometrie, Logarithmen, Prozentrechnung).
+    /// Spezialisierte Menüklasse für wissenschaftliche und erweiterte mathematische Funktionen.
     /// </summary>
+    /// <remarks>
+    /// Diese Klasse implementiert ein hochspezialisiertes Untermenü für mathematische Operationen,
+    /// die über die Grundrechenarten hinausgehen. Sie stellt eine professionelle Erweiterung des
+    /// Konsolenrechners dar und richtet sich an Benutzer mit erweiterten mathematischen Anforderungen.
+    /// 
+    /// **Spezialisierte Funktionsbereiche:**
+    /// 
+    /// 1. **Kombinatorik**: Fakultätsberechnung für statistische und kombinatorische Probleme
+    ///    - Unterstützt praktische Bereiche (bis ~20! wegen long-Limits)
+    ///    - ArgumentException-Behandlung für negative Eingaben
+    /// 
+    /// 2. **Trigonometrie**: Winkelfunktionen mit benutzerfreundlicher Grad-Eingabe  
+    ///    - Sin, Cos, Tan mit automatischer Grad-zu-Radiant-Konvertierung
+    ///    - Praktisch für Geometrie, Physik und Ingenieurswesen
+    /// 
+    /// 3. **Logarithmen**: Natürliche und dekadische Logarithmen
+    ///    - ln(x): Natürlicher Logarithmus für mathematische Anwendungen
+    ///    - log₁₀(x): Dekadischer Logarithmus für technische Berechnungen
+    ///    - Automatische Behandlung von Definitionsbereichen (x > 0)
+    /// 
+    /// 4. **Prozentrechnung**: Alltägliche und geschäftliche Berechnungen
+    ///    - Prozentsatz-von-Grundwert-Berechnung
+    ///    - Praktisch für Rabatte, Zinsen, statistische Auswertungen
+    /// 
+    /// **Navigation und Integration:**
+    /// - Hierarchische Menüstruktur: Zurück zu MatheMenue oder Hauptmenü
+    /// - Flexible Exit-Strategien: Wissenschaftliches Menü → Mathemenü → Hauptmenü → Beenden
+    /// - UIHelper-Integration für konsistente Benutzerführung
+    /// - Nahtlose Rückkehr-Optionen auf jeder Navigationsebene
+    /// 
+    /// **Fehlerbehandlung und Robustheit:**
+    /// - ArgumentException: Spezifische Behandlung mathematischer Fehler
+    ///   (z.B. negative Fakultät, Logarithmus von negativen/null-Werten)
+    /// - Exception: Allgemeiner Fallback für unerwartete Situationen
+    /// - Logger.Default: Persistente Protokollierung für Debugging
+    /// - Graceful Recovery: Menü bleibt nach Fehlern funktional
+    /// 
+    /// **Benutzerfreundlichkeit:**
+    /// - Klare mathematische Notation in Menüoptionen
+    /// - Beschreibende Eingabeaufforderungen mit Einheiten (z.B. "Winkel in Grad")
+    /// - Automatische Formatierung der Ergebnisse mit mathematischen Symbolen
+    /// - Konsistente Historie-Protokollierung aller Berechnungen
+    /// 
+    /// **Performance und Skalierbarkeit:**
+    /// - Stateless Design: Keine Zustandserhaltung zwischen Operationen
+    /// - Effiziente Delegation: Alle Berechnungen an Rechner.cs
+    /// - Minimaler Memory Footprint: Nur HistoryManager-Referenz
+    /// - Schnelle Menü-Navigation ohne Verzögerungen
+    /// 
+    /// **Integration im Projekt-Ecosystem:**
+    /// - MatheMenue: Aufruf über Option 7 "Wissenschaftliche Funktionen"
+    /// - Rechner.cs: Delegation aller mathematischen Berechnungen  
+    /// - HistoryManager: Automatische Protokollierung aller Ergebnisse
+    /// - EingabeHelper: Robuste numerische Eingabevalidierung
+    /// - UIHelper: Konsistente Ja/Nein-Abfragen und Navigation
+    /// 
+    /// **Mathematische Korrektheit:**
+    /// - IEEE-754 konformes Verhalten bei Grenzwerten
+    /// - Korrekte Behandlung von NaN und Infinity-Werten
+    /// - Realitätsprüfungen für Definitionsbereiche
+    /// - Präzise Grad-zu-Radiant-Konvertierung (π/180)
+    /// 
+    /// Ursprünglich implementiert: Oktober 2025 - Extraktion aus MatheMenue  
+    /// Erweitert: Oktober 2025 - UIHelper-Integration und erweiterte Fehlerbehandlung
+    /// Letzte Aktualisierung: November 2025 - Comprehensive Documentation und Architektur-Beschreibung
+    /// </remarks>
     public class WissenschaftsMenue
     {
         private readonly HistoryManager historyManager;

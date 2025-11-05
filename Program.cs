@@ -6,18 +6,60 @@ using System.IO;
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Enthält den einfachen Konsolenrechner mit Grundoperationen und einem Menü.
+    /// Hauptprogrammklasse und Einstiegspunkt für den Konsolenrechner 2.0 mit modularer Menüarchitektur.
     /// </summary>
     /// <remarks>
-    /// Dieses Programm demonstriert ein einfaches Konsolenmenü, mit dem der Benutzer
-    /// Rechenoperationen auswählen und ausführen kann. Die eigentlichen Rechenoperationen
-    /// werden in der Klasse <see cref="Rechner"/> implementiert. Die Eingabevalidierung wird durch
-    /// <see cref="EingabeHelper"/> gehandhabt. Die Rechenhistorie wird über <see cref="HistoryManager"/>
-    /// verwaltet.
+    /// Diese Klasse fungiert als zentraler Koordinator der Anwendung und implementiert das Hauptmenü
+    /// sowie die grundlegende Anwendungslogik. Sie folgt einer modernen, modularen Architektur, die
+    /// mathematische Operationen an spezialisierte Menüklassen delegiert.
+    /// 
+    /// **Architektonische Verantwortlichkeiten:**
+    /// - Anwendungsinitialisierung und -koordination
+    /// - Hauptmenü-Verwaltung mit erweiterter Funktionalität  
+    /// - Zentrale Fehlerbehandlung und Logging-Koordination
+    /// - HistoryManager-Instanz-Verwaltung für das gesamte Projekt
+    /// - Graceful Shutdown und Exception Recovery
+    /// 
+    /// **Menüstruktur (Hauptmenü):**
+    /// 1. Mathematische Operationen → Delegation an MatheMenue.cs
+    /// 2. Rechenhistorie anzeigen → Direkte HistoryManager-Integration  
+    /// 3. Rechenhistorie löschen → Mit Sicherheitsabfrage über UIHelper
+    /// 4. Programm beenden → Sauberer Anwendungsabschluss
+    /// 
+    /// **Delegation und Integration:**
+    /// - MatheMenue: Grundrechenarten und wissenschaftliche Operationen
+    /// - WissenschaftsMenue: Erweiterte mathematische Funktionen (via MatheMenue)
+    /// - UIHelper: Konsistente Benutzerinteraktionen projektweise  
+    /// - HistoryManager: Persistente Speicherung aller Berechnungen
+    /// - Logger.Default: Zentrale Fehlerprotokollierung
+    /// 
+    /// **Fehlerbehandlung-Strategie:**
+    /// - Try-Catch-Hierarchie: Spezifische → Allgemeine Exception-Behandlung
+    /// - IOException/UnauthorizedAccessException: Dateizugriffsfehler  
+    /// - Exception: Fallback für unerwartete Situationen
+    /// - Logging: Alle Fehler werden persistent protokolliert
+    /// - Recovery: Programm bleibt nach Fehlern funktionsfähig
+    /// 
+    /// **Legacy-Kompatibilität:**
+    /// - AskYesNo(): Wrapper-Methode für UIHelper-Integration  
+    /// - ZurueckZumMenue()/ZumHauptmenue(): Backward-Compatibility-Layer
+    /// - Sanfte Migration von monolithischer zu modularer Struktur
+    /// 
+    /// **Entwicklungshistorie:**
+    /// - V1.0 (Oktober 2025): Monolithische Struktur mit allem in einer Klasse
+    /// - V2.0 (Oktober 2025): Modularisierung in spezialisierte Menüklassen  
+    /// - V2.1 (Oktober 2025): UIHelper-Integration und Code-Cleanup
+    /// - V2.2 (November 2025): Wiederholungs-Funktionalität und erweiterte Dokumentation
+    /// 
+    /// Letzte größere Überarbeitung: November 2025 - Umfassende Kommentierung
     /// </remarks>
+    /// <seealso cref="MatheMenue"/>
+    /// <seealso cref="WissenschaftsMenue"/>
     /// <seealso cref="Rechner"/>
     /// <seealso cref="EingabeHelper"/>
     /// <seealso cref="HistoryManager"/>
+    /// <seealso cref="UIHelper"/>
+    /// <seealso cref="Logger"/>
     class Program
     {
         /// <summary>

@@ -4,10 +4,47 @@ using System.IO;
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Logger-Klasse zum Schreiben einfacher Log-Einträge in eine Datei im AppData-Ordner.
-    /// Bei Fehlern beim Anlegen der Datei wird Logging deaktiviert (kein Exception-Throw).
-    /// Unterstützt einfache Log-Level (INFO/WARN/ERROR) als Präfix.
+    /// Robuste und fehlertolerant Logger-Klasse für persistente Protokollierung von Anwendungsereignissen.
     /// </summary>
+    /// <remarks>
+    /// Diese Klasse implementiert eine sichere Logging-Infrastruktur für den Konsolenrechner, die
+    /// niemals die Hauptanwendung zum Absturz bringen kann. Sie wurde nach dem "Fail-Safe"-Prinzip
+    /// entwickelt und deaktiviert sich automatisch bei unüberwindlichen I/O-Problemen.
+    /// 
+    /// **Hauptmerkmale:**
+    /// - Automatische Verzeichniserstellung im Benutzer-AppData-Ordner
+    /// - Fail-Safe-Verhalten: Logging-Fehler crashen niemals das Programm
+    /// - Strukturierte Log-Level (INFO, WARN, ERROR) für bessere Filterung
+    /// - Zeitstempel-basierte Einträge für chronologische Nachverfolgung
+    /// - Singleton-Pattern über Logger.Default für einfachen projektweiten Zugriff
+    /// 
+    /// **Datei-Management:**
+    /// - Speicherort: %AppData%\Konsolenrechner2\log.txt
+    /// - Append-basiertes Schreiben (Historie bleibt erhalten)
+    /// - Automatische Stream-Verwaltung mit using-Pattern
+    /// - Graceful Degradation bei Dateisystem-Problemen
+    /// 
+    /// **Integration im Projekt:**
+    /// - Exception-Protokollierung in allen Menü-Klassen
+    /// - Fehlerbehandlung in HistoryManager I/O-Operationen  
+    /// - Debugging-Unterstützung für Entwickler
+    /// - Produktive Fehlerdiagnose ohne Console-Zugriff
+    /// 
+    /// **Convenience-Methoden:**
+    /// - Add(message, level): Vollständige Kontrolle über Log-Level
+    /// - Info(message): Schneller Zugriff für Informations-Logs
+    /// - Warn(message): Warnung über potentielle Probleme
+    /// - Error(message): Kritische Fehler und Exceptions
+    /// 
+    /// **Design-Philosophie:**
+    /// - "Logging darf niemals das Programm crashen" - alle I/O-Operationen sind try-catch-geschützt
+    /// - Minimaler Overhead bei deaktiviertem Logging (null-Check)
+    /// - Keine externen Abhängigkeiten - nutzt nur .NET Standard-Bibliotheken
+    /// 
+    /// Implementiert: Oktober 2025 - Zentrale Logging-Infrastruktur
+    /// Erweitert: Oktober 2025 - Log-Level und Convenience-Methoden  
+    /// Letzte Aktualisierung: November 2025 - Comprehensive Documentation
+    /// </remarks>
     public class Logger
     {
         // Pfad zur Logdatei. Null bedeutet: Logging ist deaktiviert (z.B. wenn Verzeichnis nicht erstellt werden konnte).

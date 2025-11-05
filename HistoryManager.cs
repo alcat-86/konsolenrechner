@@ -5,13 +5,55 @@ using System.IO;
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Verwaltet die Rechenhistorie der Anwendung.
+    /// Zentrale Verwaltungsklasse für persistente Speicherung und Verwaltung der Rechenhistorie.
     /// </summary>
     /// <remarks>
-    /// Die Historie wird sowohl im Speicher als auch in einer Datei unter
-    /// %APPDATA%\Konsolenrechner2\history.txt gespeichert. Beim Erstellen
-    /// des <see cref="HistoryManager"/> wird die vorhandene Datei geladen.
-    /// Schreibzugriffe an die Datei erfolgen append-weise.
+    /// Diese Klasse implementiert eine hybride Speicherstrategie, die sowohl In-Memory-Performance
+    /// als auch dauerhafte Persistierung kombiniert. Sie stellt eine zuverlässige Grundlage für
+    /// die Nachverfolgung aller durchgeführten Berechnungen dar.
+    /// 
+    /// **Speicher-Architektur:**
+    /// - In-Memory: List&lt;string&gt; für schnelle Zugriffe und Anzeige
+    /// - Persistent: %APPDATA%\Konsolenrechner2\history.txt für dauerhafte Speicherung
+    /// - Hybrid: Synchrone Updates zwischen Speicher und Datei
+    /// - Append-only: Neue Einträge werden an bestehende Historie angehängt
+    /// 
+    /// **Robuste I/O-Behandlung:**
+    /// - Graceful Initialization: Fortsetzung mit leerer Historie bei Dateiproblemen  
+    /// - Error Recovery: Speicher bleibt konsistent auch bei Schreibfehlern
+    /// - Exception Safety: IOException/UnauthorizedAccessException werden behandelt
+    /// - Logging Integration: Alle I/O-Probleme werden über Logger.Default protokolliert
+    /// - No-Throw Guarantee: Fehler crashen niemals die Hauptanwendung
+    /// 
+    /// **Funktionalitäts-Spektrum:**
+    /// - Add(): Hinzufügen neuer Berechnungsergebnisse mit sofortiger Persistierung
+    /// - Anzeigen(): Formatierte Konsolenausgabe der kompletten Historie  
+    /// - Loeschen(): Selektive Löschung (Memory und/oder File) mit Flexibilität
+    /// - IstLeer(): Schnelle Verfügbarkeitsprüfung für UI-Entscheidungen
+    /// - GetLetzterEintrag(): Unterstützung für Wiederholungs-Funktionalität
+    /// 
+    /// **Integration im Projekt:**
+    /// - Singleton-Pattern: Eine Instanz pro Anwendung in Program.cs
+    /// - MatheMenue/WissenschaftsMenue: Automatische Protokollierung aller Berechnungen
+    /// - Rechenwiederholung: Zugriff auf letzte Operation für Wiederholung
+    /// - Hauptmenü: Direkte Anzeige- und Löschfunktionen
+    /// 
+    /// **Datei-Format:**
+    /// - Plain Text mit einer Berechnung pro Zeile
+    /// - Human-readable Format: "2 + 3 = 5"  
+    /// - Zeitstempel werden bewusst weggelassen (Fokus auf mathematische Inhalte)
+    /// - UTF-8 Encoding für internationale Zeichen-Unterstützung
+    /// 
+    /// **Skalierbarkeit und Performance:**
+    /// - In-Memory-Liste für O(1) Append- und O(n) Display-Operationen
+    /// - Datei-I/O nur bei Add() und Loeschen() (nicht bei jedem Anzeigen())
+    /// - Praktische Limits: Tausende von Einträgen ohne Performance-Probleme
+    /// - Lazy Loading: Datei wird nur beim Start gelesen
+    /// 
+    /// Ursprünglich implementiert: Oktober 2025 - Basis-Funktionalität
+    /// Erweitert: Oktober 2025 - Robuste Fehlerbehandlung und Logging
+    /// Erweitert: November 2025 - GetLetzterEintrag() für Wiederholungs-Feature
+    /// Letzte Aktualisierung: November 2025 - Comprehensive Documentation
     /// </remarks>
     public class HistoryManager
     {
