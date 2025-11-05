@@ -43,6 +43,7 @@ namespace Konsolenrechner2
                 // Datei-/Verzeichniszugriffsfehler beim Initialisieren der Historie.
                 // Historie im Speicher bleibt leer, Programm soll weiterlaufen.
                 Console.WriteLine($"Warnung: Historie konnte nicht initialisiert werden: {ex.Message}");
+                Logger.Default.Add($"Fehler beim Initialisieren des HistoryManager: {ex}");
                 historyFile = Path.Combine(dir, "history.txt");
             }
         }
@@ -67,6 +68,7 @@ namespace Konsolenrechner2
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
                 Console.WriteLine($"Warnung: Rechenhistorie konnte nicht geladen werden: {ex.Message}");
+                Logger.Default.Add($"Fehler beim Laden der Rechenhistorie: {ex}");
                 // Falls Laden fehlschlägt, einfach mit leerer Historie weitermachen
             }
         }
@@ -95,6 +97,7 @@ namespace Konsolenrechner2
             {
                 // Schreibfehler protokollieren, aber nicht werfen — Historie im Speicher bleibt erhalten
                 Console.WriteLine($"Fehler beim Schreiben der Rechenhistorie in die Datei: {ex.Message}");
+                Logger.Default.Add($"Fehler beim Schreiben der Rechenhistorie in die Datei: {ex}");
             }
         }
 
@@ -143,6 +146,7 @@ namespace Konsolenrechner2
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {
                     Console.WriteLine($"Fehler beim Löschen der Historie-Datei: {ex.Message}");
+                    Logger.Default.Add($"Fehler beim Löschen der Historie-Datei: {ex}");
                 }
             }
         }

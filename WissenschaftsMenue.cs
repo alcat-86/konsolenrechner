@@ -56,6 +56,7 @@ namespace Konsolenrechner_2._0
                         {
                             Console.WriteLine($"Fehler: {ex.Message}");
                             historyManager.Add($"Fakultät von {n} konnte nicht berechnet werden: {ex.Message}");
+                            Logger.Default.Add($"ArgumentException in WissenschaftsMenue.Fakultaet: {ex}");
                         }
                         break;
 

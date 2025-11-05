@@ -177,11 +177,13 @@ namespace Konsolenrechner_2._0
                 {
                     // Bekannte Fehlerarten (z. B. ungültige Argumente für Rechner.Fakultaet)
                     Console.WriteLine($"Fehler bei der Verarbeitung: {aex.Message}");
+                    Logger.Default.Add($"ArgumentException im MatheMenue: {aex}");
                 }
                 catch (Exception ex)
                 {
                     // Unerwartete Fehler: loggen und Menü fortsetzen
                     Console.WriteLine($"Unerwarteter Fehler: {ex.Message}");
+                    Logger.Default.Add($"Unbehandelte Exception im MatheMenue: {ex}");
                 }
 
                 // Einheitliche Rückfrage nach jeder Operation (außer wenn der Benutzer direkt ins Hauptmenü wollte)

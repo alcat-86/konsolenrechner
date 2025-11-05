@@ -105,15 +105,18 @@ namespace Konsolenrechner2
                     {
                         // z. B. Probleme beim Lesen/Schreiben von Dateien
                         Console.WriteLine($"E/A Fehler: {ioEx.Message}");
+                        Logger.Default.Add($"IOException im Hauptmenü: {ioEx}");
                     }
                     catch (UnauthorizedAccessException uaEx)
                     {
                         Console.WriteLine($"Zugriffsfehler: {uaEx.Message}");
+                        Logger.Default.Add($"UnauthorizedAccessException im Hauptmenü: {uaEx}");
                     }
                     catch (Exception ex)
                     {
                         // Unerwartete Ausnahme: loggen und Menü erneut zeigen
                         Console.WriteLine($"Unerwarteter Fehler im Hauptmenü: {ex.Message}");
+                        Logger.Default.Add($"Unbehandelte Exception im Hauptmenü: {ex}");
                     }
                 }
             }
@@ -121,6 +124,7 @@ namespace Konsolenrechner2
             {
                 // Globaler Fallback: falls etwas wirklich schiefgeht, eine Meldung und Beenden
                 Console.WriteLine($"Schwerwiegender Fehler: {fatal.Message}");
+                Logger.Default.Add($"Fatal exception im Main: {fatal}");
             }
         }
     }
