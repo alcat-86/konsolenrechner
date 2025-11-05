@@ -30,7 +30,7 @@ namespace Konsolenrechner2
         /// <param name="a">Minuend (erste Zahl)</param>
         /// <param name="b">Subtrahend (zweite Zahl)</param>
         /// <returns>Ergebnis der Subtraktion a - b</returns>
-        public static int Subrahiere(int a, int b)
+        public static int Subtrahiere(int a, int b)
         {
             return a - b;
 
@@ -68,6 +68,23 @@ namespace Konsolenrechner2
         {
             return Math.Pow(a, b);
         }
+
+        public static double WurzelZiehen(double a, double b)
+        {
+             if (b == 0)
+    {
+        Console.WriteLine("Fehler: Wurzelgrad darf nicht 0 sein!");
+        return double.NaN;
+    }
+    if (a < 0 && b % 2 == 0)
+    {
+        Console.WriteLine("Fehler: Gerade Wurzel von negativen Zahlen nicht erlaubt!");
+        return double.NaN;
+    }
+            return Math.Pow(a, 1 / b);
+        }
+
+
 
     }
 }
