@@ -8,4 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Exclude test sources residing in the subfolder from being compiled into the main project -->
+    <Compile Remove="Konsolenrechner.Tests\**\*.cs" />
+    <None Remove="Konsolenrechner.Tests\**\*.*" />
+  </ItemGroup>
+
 </Project>

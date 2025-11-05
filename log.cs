@@ -6,6 +6,7 @@ namespace Konsolenrechner2
     /// <summary>
     /// Logger-Klasse zum Schreiben einfacher Log-Einträge in eine Datei im AppData-Ordner.
     /// Bei Fehlern beim Anlegen der Datei wird Logging deaktiviert (kein Exception-Throw).
+    /// Unterstützt einfache Log-Level (INFO/WARN/ERROR) als Präfix.
     /// </summary>
     public class Logger
     {
@@ -16,6 +17,16 @@ namespace Konsolenrechner2
         /// Globaler Default-Logger (Singleton für einfachen Zugriff aus beliebigen Klassen).
         /// </summary>
         public static Logger Default { get; } = new Logger();
+
+        /// <summary>
+        /// Einfache Log-Level für den Logger.
+        /// </summary>
+        public enum LogLevel
+        {
+            INFO,
+            WARN,
+            ERROR
+        }
 
         /// <summary>
         /// Initialisiert eine neue Instanz des <see cref="Logger"/>.
@@ -40,11 +51,12 @@ namespace Konsolenrechner2
         }
 
         /// <summary>
-        /// Fügt eine Log-Zeile mit Zeitstempel in die Logdatei ein.
+        /// Fügt eine Log-Zeile mit Zeitstempel und optionalem Level-Präfix in die Logdatei ein.
         /// Wenn Logging deaktiviert ist, passiert nichts.
         /// </summary>
         /// <param name="message">Die zu protokollierende Nachricht</param>
-        public void Add(string message)
+        /// <param name="level">Log-Level, standardmäßig <see cref="LogLevel.INFO"/>.</param>
+        public void Add(string message, LogLevel level = LogLevel.INFO)
         {
             if (logFile == null) return; // kein Logging möglich
 
@@ -52,7 +64,7 @@ namespace Konsolenrechner2
             {
                 using (StreamWriter sw = new StreamWriter(logFile, true))
                 {
-                    sw.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} - {message}");
+                    sw.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{level}] - {message}");
                 }
             }
             catch
@@ -60,5 +72,20 @@ namespace Konsolenrechner2
                 // Logging darf niemals das Programm crashen
             }
         }
+
+        /// <summary>
+        /// Convenience: Schreibe eine INFO-Nachricht.
+        /// </summary>
+        public void Info(string message) => Add(message, LogLevel.INFO);
+
+        /// <summary>
+        /// Convenience: Schreibe eine WARN-Nachricht.
+        /// </summary>
+        public void Warn(string message) => Add(message, LogLevel.WARN);
+
+        /// <summary>
+        /// Convenience: Schreibe eine ERROR-Nachricht.
+        /// </summary>
+        public void Error(string message) => Add(message, LogLevel.ERROR);
     }
 }
