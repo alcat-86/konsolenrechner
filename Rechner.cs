@@ -1,90 +1,64 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Statische Hilfsklasse mit grundlegenden Rechenoperationen.
+    /// Statische Hilfsklasse mit grundlegenden und erweiterten Rechenoperationen.
     /// </summary>
     public static class Rechner
     {
+        // === Grundoperationen ===
+        /// <summary>
+        /// Addiert zwei ganze Zahlen.
+        /// </summary>
+        /// <param name="a">Erster Summand.</param>
+        /// <param name="b">Zweiter Summand.</param>
+        /// <returns>Die Summe von <paramref name="a"/> und <paramref name="b"/>.</returns>
+        public static int Addiere(int a, int b) => a + b;
 
         /// <summary>
-        /// Addiert zwei ganze Zahlen und gibt das Ergebnis zurück.
+        /// Subtrahiert zwei ganze Zahlen (a - b).
         /// </summary>
-        /// <param name="a">Erste ganze Zahl</param>
-        /// <param name="b">Zweite ganze Zahl</param>
-        /// <returns>Summe von a und b</returns>
-        public static int Addiere(int a, int b)
-        {
-            return a + b;
-
-        }
-
-        /// <summary>
-        /// Subtrahiert die zweite Zahl von der ersten Zahl.
-        /// </summary>
-        /// <param name="a">Minuend (erste Zahl)</param>
-        /// <param name="b">Subtrahend (zweite Zahl)</param>
-        /// <returns>Ergebnis der Subtraktion a - b</returns>
-        public static int Subtrahiere(int a, int b)
-        {
-            return a - b;
-
-        }
+        /// <param name="a">Minuend.</param>
+        /// <param name="b">Subtrahend.</param>
+        /// <returns>Die Differenz <paramref name="a"/> - <paramref name="b"/>.</returns>
+        public static int Subtrahiere(int a, int b) => a - b;
 
         /// <summary>
         /// Multipliziert zwei ganze Zahlen.
         /// </summary>
-        /// <param name="a">Erste ganze Zahl</param>
-        /// <param name="b">Zweite ganze Zahl</param>
-        /// <returns>Produkt von a und b</returns>
-        public static int Multipliziere(int a, int b)
-        {
-            return a * b;
-        }
+        /// <param name="a">Erster Faktor.</param>
+        /// <param name="b">Zweiter Faktor.</param>
+        /// <returns>Das Produkt von <paramref name="a"/> und <paramref name="b"/>.</returns>
+        public static int Multipliziere(int a, int b) => a * b;
 
         /// <summary>
-        /// Dividiert zwei Zahlen vom Typ <see cref="double"/>.
+        /// Dividiert zwei Gleitkommazahlen (a / b).
         /// </summary>
-        /// <param name="a">Dividend</param>
-        /// <param name="b">Divisor</param>
-        /// <returns>Quotient a / b (bei b == 0 ergibt sich Infinity oder eine Ausnahme abhängig vom Aufruftyp)</returns>
-        public static double Dividiere(double a, double b)
-        {
-            return a / b;
-        }
+        /// <param name="a">Dividend.</param>
+        /// <param name="b">Divisor.</param>
+        /// <returns>Das Ergebnis der Division. Bei <paramref name="b"/> == 0 wird das Verhalten gemäß IEEE‑754 zurückgegeben (Infinity oder NaN).</returns>
+        public static double Dividiere(double a, double b) => a / b;
 
         /// <summary>
-        /// Berechnet die Potenz von <paramref name="a"/> hoch <paramref name="b"/>.
+        /// Berechnet <paramref name="a"/> hoch <paramref name="b"/>.
         /// </summary>
-        /// <param name="a">Basis (ganze Zahl)</param>
-        /// <param name="b">Exponent (ganze Zahl)</param>
-        /// <returns>Ergebnis von Math.Pow(a, b) als <see cref="double"/></returns>
-        public static double Potenzieren(int a, int b)
-        {
-            return Math.Pow(a, b);
-        }
+        /// <param name="a">Basis (ganze Zahl).</param>
+        /// <param name="b">Exponent (ganze Zahl).</param>
+        /// <returns>Das Ergebnis von <see cref="Math.Pow(double,double)"/> als <see cref="double"/>.</returns>
+        public static double Potenzieren(int a, int b) => Math.Pow(a, b);
 
+        // === Wurzelziehen ===
         /// <summary>
-        /// Zieht die b-te Wurzel aus a (a^(1/b)).
+        /// Zieht die <paramref name="b"/>-te Wurzel aus <paramref name="a"/>.
         /// </summary>
-        /// <param name="a">Wert, aus dem die Wurzel gezogen wird.</param>
-        /// <param name="b">Wurzelgrad (z. B. 2 => Quadratwurzel). Darf nicht 0 sein.</param>
-        /// <returns>
-        /// Ergebnis der Wurzelberechnung als <see cref="double"/>.
-        /// Gibt <see cref="double.NaN"/> zurück und schreibt eine Fehlermeldung in die Konsole,
-        /// wenn <paramref name="b"/> == 0 oder bei geraden Wurzeln von negativen Zahlen.
-        /// </returns>
+        /// <param name="a">Radikand (Zahl, aus der die Wurzel gezogen wird).</param>
+        /// <param name="b">Wurzelgrad. Erwartet in der Praxis einen ganzzahligen Wert; ist <c>0</c> nicht erlaubt.</param>
+        /// <returns>Die <paramref name="b"/>-te Wurzel von <paramref name="a"/> oder <see cref="double.NaN"/> bei ungültigen Eingaben.</returns>
         /// <remarks>
-        /// Bei negativen Basiswerten und geradem Wurzelgrad wird NaN zurückgegeben,
-        /// da die reelle gerade Wurzel einer negativen Zahl nicht definiert ist.
-        /// Die Berechnung verwendet <see cref="Math.Pow(double,double)"/> mit Exponent 1.0 / b.
-        /// Hinweis: Der Paritätscheck (<c>b % 2 == 0</c>) macht nur bei ganzzahligen Wurzelgraden
-        /// Sinn; bei nicht-ganzzahligen Graden wird trotzdem die Berechnung durchgeführt.
+        /// - Wenn <paramref name="b"/> == 0 wird <see cref="double.NaN"/> zurückgegeben und eine Fehlermeldung auf der Konsole ausgegeben.
+        /// - Bei negativen Radikanden und geradem Wurzelgrad wird ebenfalls <see cref="double.NaN"/> zurückgegeben.
+        /// - Wenn <paramref name="b"/> kein ganzzahliger Wert ist, wird der Bruch 1.0 / b verwendet; das Ergebnis folgt den Regeln von <see cref="Math.Pow(double,double)"/>.
         /// </remarks>
         public static double WurzelZiehen(double a, double b)
         {
@@ -103,7 +77,92 @@ namespace Konsolenrechner2
             return Math.Pow(a, 1.0 / b);
         }
 
+        // === Fakultät ===
+        /// <summary>
+        /// Berechnet die Fakultät einer nicht-negativen ganzen Zahl n (n!).
+        /// </summary>
+        /// <param name="n">Eine nicht-negative ganze Zahl.</param>
+        /// <returns>Das Ergebnis der Fakultätsberechnung als <see cref="long"/>.</returns>
+        /// <exception cref="ArgumentException">Wird geworfen, wenn <paramref name="n"/> negativ ist.</exception>
+        public static long Fakultaet(int n)
+        {
+            if (n < 0)
+                throw new ArgumentException("Fakultät ist nur für nicht-negative ganze Zahlen definiert.");
 
+            long ergebnis = 1;
+            for (int i = 2; i <= n; i++)
+                ergebnis *= i;
 
+            return ergebnis;
+        }
+
+        // === Trigonometrie ===
+        /// <summary>
+        /// Berechnet den Sinus eines Winkels in Grad.
+        /// </summary>
+        /// <param name="grad">Winkel in Grad.</param>
+        /// <returns>Der Sinus des Winkels.</returns>
+        /// <remarks>Intern wird der Winkel in Radianten konvertiert (Grad * PI / 180).</remarks>
+        public static double Sin(double grad)
+        {
+            double rad = grad * Math.PI / 180;
+            return Math.Sin(rad);
+        }
+
+        /// <summary>
+        /// Berechnet den Kosinus eines Winkels in Grad.
+        /// </summary>
+        /// <param name="grad">Winkel in Grad.</param>
+        /// <returns>Der Kosinus des Winkels.</returns>
+        public static double Cos(double grad)
+        {
+            double rad = grad * Math.PI / 180;
+            return Math.Cos(rad);
+        }
+
+        /// <summary>
+        /// Berechnet die Tangens eines Winkels in Grad.
+        /// </summary>
+        /// <param name="grad">Winkel in Grad.</param>
+        /// <returns>Der Tangens des Winkels.</returns>
+        /// <remarks>Bei Winkeln, bei denen der Kosinus 0 ist, liefert <see cref="Math.Tan(double)"/> entsprechend große Werte oder <see cref="double.NaN"/>.</remarks>
+        public static double Tan(double grad)
+        {
+            double rad = grad * Math.PI / 180;
+            return Math.Tan(rad);
+        }
+
+        // === Logarithmen ===
+        /// <summary>
+        /// Berechnet den natürlichen Logarithmus (ln) von x.
+        /// </summary>
+        /// <param name="x">Eingabewert (muss positiv sein, ansonsten liefert <see cref="double.NaN"/> oder <see cref="double.NegativeInfinity"/> gemäß Math.Log).</param>
+        /// <returns>Den natürlichen Logarithmus von <paramref name="x"/>.</returns>
+        public static double LogNatuerlich(double x)
+        {
+            return Math.Log(x); // ln(x)
+        }
+
+        /// <summary>
+        /// Berechnet den Logarithmus zur Basis 10 von x.
+        /// </summary>
+        /// <param name="x">Eingabewert (muss positiv sein).</param>
+        /// <returns>Den Logarithmus zur Basis 10 von <paramref name="x"/>.</returns>
+        public static double LogZehner(double x)
+        {
+            return Math.Log10(x); // log10(x)
+        }
+
+        // === Prozentrechnung ===
+        /// <summary>
+        /// Berechnet den prozentualen Anteil eines Grundwerts.
+        /// </summary>
+        /// <param name="grundwert">Der Basiswert, von dem der Prozentsatz berechnet wird.</param>
+        /// <param name="prozent">Der Prozentwert (z. B. 50 für 50%).</param>
+        /// <returns>Der Anteil von <paramref name="grundwert"/> entsprechend <paramref name="prozent"/> Prozent.</returns>
+        public static double Prozent(double grundwert, double prozent)
+        {
+            return grundwert * prozent / 100;
+        }
     }
 }
