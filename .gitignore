@@ -18,3 +18,37 @@ obj/
 
 # Optional: lokale Konfigurationen
 appsettings.json
+
+# Rider/JetBrains
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+.packages
+
+# Logs
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+
+# Test results
+TestResults/
+
+# Coverage
+coverage.opencover.xml
+
+# Ignore local dotnet tool manifests
+.dotnet-tools.json
+
+# Ignore Node modules if any
+node_modules/
+
+# Ignore generated files from IDE or temp projects
+**/obj/**/project.assets.json
