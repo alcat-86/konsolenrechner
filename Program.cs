@@ -26,25 +26,27 @@ namespace Konsolenrechner2
         private static readonly HistoryManager historyManager = new HistoryManager();
 
         /// <summary>
-        /// Allgemeine Ja/Nein-Abfrage-Hilfsmethode.
+        /// Allgemeine Ja/Nein-Abfrage-Hilfsmethode. Gibt <c>true</c> zurück, wenn der Benutzer mit 'j' (ja) antwortet.
+        /// Die Methode zeigt ein konsistentes Suffix "(j = ja / n = nein)" an.
         /// </summary>
-        /// <param name="prompt">Die Frage, die dem Benutzer gestellt wird (z. B. "Möchtest du ...?").</param>
+        /// <param name="prompt">Die Frage, die dem Benutzer gestellt wird (ohne Suffix für j/n).</param>
         /// <returns><c>true</c>, wenn der Benutzer 'j' eingibt; andernfalls <c>false</c>.</returns>
-        static bool AskYesNo(string prompt)
+        public static bool AskYesNo(string prompt)
         {
-            Console.WriteLine(prompt);
-            return (Console.ReadLine() ?? string.Empty).Trim().ToLower() == "j";
+            Console.Write($"{prompt} (j = ja / n = nein): ");
+            var input = (Console.ReadLine() ?? string.Empty).Trim().ToLower();
+            return input.StartsWith("j");
         }
 
         /// <summary>
         /// Fragt den Benutzer, ob er zum Mathemenü zurückkehren möchte.
         /// </summary>
-        static bool ZurueckZumMenue() => AskYesNo("Möchtest du zum Mathemenü zurückkehren? (j/n)");
+        static bool ZurueckZumMenue() => AskYesNo("Möchtest du zum Mathemenü zurückkehren?");
 
         /// <summary>
         /// Fragt den Benutzer, ob er zum Hauptmenü zurückkehren möchte.
         /// </summary>
-        static bool ZumHauptmenue() => AskYesNo("Möchtest du zum Hauptmenü zurückkehren? (j/n)");
+        static bool ZumHauptmenue() => AskYesNo("Möchtest du zum Hauptmenü zurückkehren?");
 
         /// <summary>
         /// Einstiegspunkt der Anwendung. Zeigt das Hauptmenü an und startet das Mathemenü bei Auswahl.
@@ -75,7 +77,7 @@ namespace Konsolenrechner2
                 }
                 else if (choice == "3")
                 {
-                    if (AskYesNo("Bist du sicher, dass du die Rechenhistorie löschen möchtest? (j/n)"))
+                    if (AskYesNo("Bist du sicher, dass du die Rechenhistorie löschen möchtest?"))
                     {
                         historyManager.Loeschen();
                         Console.WriteLine("Rechenhistorie gelöscht.");

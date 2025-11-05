@@ -73,7 +73,7 @@ namespace Konsolenrechner_2._0
                         Console.WriteLine("Bitte erste Zahl eingeben:");
                         int wert3 = EingabeHelper.EingabeInt("erste Zahl: ");
                         Console.WriteLine("Bitte zweite Zahl eingeben:");
-                        int wert4 = EingabeHelper.EingabeInt("zweite Zahl: ");
+                        int wert4 = EingabeHelper.EngabeInt("zweite Zahl: ");
 
                         int summe2 = Rechner.Subtrahiere(wert3, wert4);
                         Console.WriteLine($"Ergebnis: {wert3} - {wert4} = {summe2}");
@@ -126,14 +126,16 @@ namespace Konsolenrechner_2._0
                         break;
 
                     case "6":
-                        Console.WriteLine("Bitte Radikand eingeben (Zahl, aus der die Wurzel gezogen wird):");
-                        double wert11 = EingabeHelper.EingabeDouble("Radikand: ");
+                        // Verwende die Validierungsfunktionen aus EingabeHelper: zuerst Grad, dann Radikand
                         Console.WriteLine("Bitte Wurzelgrad eingeben (z. B. 2 für Quadratwurzel):");
-                        double wert12 = EingabeHelper.EingabeDouble("Wurzelgrad: ");
+                        double grad = EingabeHelper.EingabeWurzelGrad("Wurzelgrad: ");
 
-                        double summe6 = Rechner.WurzelZiehen(wert11, wert12);
-                        Console.WriteLine($"Ergebnis: {wert11}^(1/{wert12}) = {summe6}");
-                        historyManager.Add($"{wert11}^(1/{wert12}) = {summe6}");
+                        Console.WriteLine("Bitte Radikand eingeben (Zahl, aus der die Wurzel gezogen wird):");
+                        double radikand = EingabeHelper.EingabeRadikand("Radikand: ", grad);
+
+                        double summe6 = Rechner.WurzelZiehen(radikand, grad);
+                        Console.WriteLine($"Ergebnis: {radikand}^(1/{grad}) = {summe6}");
+                        historyManager.Add($"{radikand}^(1/{grad}) = {summe6}");
 
                         break;
 
@@ -159,7 +161,7 @@ namespace Konsolenrechner_2._0
 
                     case "10":
                         // Zurück ins Hauptmenü
-                        if (ZumHauptmenue())
+                        if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
                             return true; // zurück zum Hauptmenü
                         else
                             return false; // Programm beenden
@@ -170,22 +172,13 @@ namespace Konsolenrechner_2._0
                 }
 
                 // Einheitliche Rückfrage nach jeder Operation (außer wenn der Benutzer direkt ins Hauptmenü wollte)
-                if (!AskYesNo("Möchtest du im Mathemenü bleiben? (j/n)"))
+                if (!Program.AskYesNo("Möchtest du im Mathemenü bleiben?"))
                 {
-                    if (ZumHauptmenue())
+                    if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
                         return true; // zurück zum Hauptmenü
                     return false; // Anwendung beenden
                 }
             }
         }
-
-        // --- Hilfsmethoden für Ja/Nein-Abfragen (lokal, damit das Menü unabhängig ist) ---
-        private bool AskYesNo(string prompt)
-        {
-            Console.WriteLine(prompt);
-            return (Console.ReadLine() ?? string.Empty).Trim().ToLower() == "j";
-        }
-
-        private bool ZumHauptmenue() => AskYesNo("Möchtest du zum Hauptmenü zurückkehren? (j/n)");
     }
 }

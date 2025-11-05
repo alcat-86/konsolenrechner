@@ -45,25 +45,37 @@ Wichtige Bestandteile
     - `1` — startet `Mathemenue()`
     - `2` — beendet das Programm
 
+Aktualisierungen (neu)
+
+- Eingabe-Validierung für Wurzeln:
+  - Die Klasse `EingabeHelper` wurde um zwei Validierungsfunktionen erweitert:
+    - `EingabeWurzelGrad(string text)` — liest und validiert den Wurzelgrad; der Grad darf nicht `0` sein.
+    - `EingabeRadikand(string text, double grad)` — liest den Radikand und validiert ihn in Abhängigkeit vom Wurzelgrad (`grad`). Bei geradem Grad ist ein negativer Radikand nicht erlaubt (führt zu keinem reellen Ergebnis).
+  - Beide Methoden verwenden `EingabeDouble(...)` als Basis und geben aussagekräftige Fehlermeldungen bei ungültiger Eingabe.
+
+- Änderung in `Mathemenue` (Fall 6 — Wurzelziehen):
+  - Die Eingabereihenfolge wurde angepasst: zuerst wird der Wurzelgrad über `EingabeWurzelGrad` eingeholt, danach der Radikand über `EingabeRadikand` (die Validierung des Radikanden benötigt den Grad).
+  - Dadurch werden ungültige Kombinationen (z. B. gerader Grad + negativer Radikand, bzw. Grad = 0) bereits vor dem Aufruf von `Rechner.WurzelZiehen` abgefangen.
+  - Historieneintrag und Konsolenausgabe verwenden nun die Reihenfolge `Radikand^(1/Grad)`.
+
 Bekannte Randfälle und Hinweise
 
 - Menü-Text vs. Implementierung:
-  - `Program.cs` implementiert Option 10 ("Zurück zum Hauptmenü"). Diese Option erscheint in der aktuellen Menüausgabe; ältere Versionen konnten hier abweichen. Dokumentation und Menütexte wurden deshalb aufeinander abgestimmt.
+  - Die Menüausgabe wurde an die Implementierung angepasst; Option 6 ist sichtbar und verwendet die neuen Validierungsfunktionen.
 
 - Fehlerfälle und Validierung:
-  - Division durch 0 wird abgefangen und als Fehlermeldung ausgegeben; in der Historie wird in diesem Fall "undefined" gespeichert.
-  - `Rechner.WurzelZiehen(double a, double b)` kann für ungültige Kombinationen (z. B. `b == 0` oder negative Radikanden bei geraden Wurzeln) `NaN` liefern — eine zusätzliche Validierung in `EingabeHelper` oder `Rechner` ist empfehlenswert.
-  - Fakultät (`Rechner.Fakultaet`) wirft bei ungültigen Eingaben eine `ArgumentException`; die Aufruferlogik fängt diese und schreibt einen entsprechenden Historieneintrag.
+  - `Rechner.WurzelZiehen(double a, double b)` verwendet intern `Math.Pow(a, 1.0 / b)`. Die Eingabevalidierung in `EingabeHelper` reduziert die Wahrscheinlichkeit von `NaN`-Ergebnissen (z. B. bei geradem Grad und negativem Radikand).
+  - Bei Division durch 0 schreibt das Programm `undefined` in die Historie.
 
 - Verhalten der Rückfragen:
   - Die Methoden `ZurueckZumMenue()` und `ZumHauptmenue()` werten einzig die Eingabe `"j"` (nach .ToLower()) als Zustimmung. Jegliche andere Eingabe wird als "nein" interpretiert.
 
 Empfehlungen / mögliche Verbesserungen
 
-- Validierung erweitern: Wurzelgrad ungleich 0 prüfen; bei Quadratwurzeln negative Radikanden abfangen oder komplexe Ergebnisse explizit ablehnen.
-- Menüführung: Den Text für wissenschaftliche Funktionen und Rückkehrabfragen vereinheitlichen (z. B. konsistente Menüoptionen und klare Beschriftungen).
+- Validierung erweitern: Weitere Prüfungen (z. B. ganzzahliger Wurzelgrad falls erforderlich) könnten ergänzt werden, falls gewisse Operationen nur mit Integer-Graden sinnvoll sind.
+- Menüführung: Rückfragen und Menütexte vereinheitlichen (z. B. konsistente Formulierungen für Ja/Nein-Abfragen).
 - Fehlerbehandlung: Historie-Schreiboperationen können IO-Fehler werfen; erwägen, Schreibfehler sauber zu behandeln und dem Benutzer eine Rückmeldung zu geben.
-- Tests: Unit-Tests für `Rechner` hinzufügen (xUnit) und Integrationstests für `HistoryManager`-Dateizugriff.
+- Tests: Unit-Tests für `Rechner` und Integrationstests für `HistoryManager`-Dateizugriff sind empfehlenswert.
 
 Beispielausgabe
 
