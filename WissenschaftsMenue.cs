@@ -121,19 +121,19 @@ namespace Konsolenrechner_2._0
                 // Nach jeder Rechnung: einheitliche Rückfrage
                 if (auswahl2 != "8")
                 {
-                    if (Program.AskYesNo("Möchtest du im wissenschaftlichen Menü bleiben?"))
+                    if (UIHelper.AskYesNo("Möchtest du im wissenschaftlichen Menü bleiben?"))
                     {
                         continue; // verbleibe im wissenschaftlichen Untermenü
                     }
 
                     // Wenn nicht im wissenschaftlichen Menü bleiben, entscheide über Rückkehr oder Programmende
-                    if (Program.AskYesNo("Möchtest du zum Mathemenü zurückkehren?"))
+                    if (UIHelper.AskYesNo("Möchtest du zum Mathemenü zurückkehren?"))
                     {
                         return true; // zurück ins Mathemenü
                     }
 
                     // Falls nicht, frage nach Hauptmenü, sonst beende
-                    if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
+                    if (UIHelper.ConfirmReturnToMain())
                     {
                         return true; // zurück ins Hauptmenü (Mathemenü beendet)
                     }

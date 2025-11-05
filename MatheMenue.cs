@@ -163,7 +163,7 @@ namespace Konsolenrechner_2._0
 
                         case "10":
                             // Zurück ins Hauptmenü
-                            if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
+                            if (UIHelper.ConfirmReturnToMain())
                                 return true; // zurück zum Hauptmenü
                             else
                                 return false; // Programm beenden
@@ -187,9 +187,9 @@ namespace Konsolenrechner_2._0
                 }
 
                 // Einheitliche Rückfrage nach jeder Operation (außer wenn der Benutzer direkt ins Hauptmenü wollte)
-                if (!Program.AskYesNo("Möchtest du im Mathemenü bleiben?"))
+                if (!UIHelper.ConfirmStayInMenu())
                 {
-                    if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
+                    if (UIHelper.ConfirmReturnToMain())
                         return true; // zurück zum Hauptmenü
                     return false; // Anwendung beenden
                 }
