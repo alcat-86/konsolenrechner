@@ -120,19 +120,19 @@ namespace Konsolenrechner_2._0
                 // Nach jeder Rechnung: einheitliche Rückfrage
                 if (auswahl2 != "8")
                 {
-                    if (AskYesNo("Möchtest du im wissenschaftlichen Menü bleiben? (j/n)"))
+                    if (Program.AskYesNo("Möchtest du im wissenschaftlichen Menü bleiben?"))
                     {
                         continue; // verbleibe im wissenschaftlichen Untermenü
                     }
 
                     // Wenn nicht im wissenschaftlichen Menü bleiben, entscheide über Rückkehr oder Programmende
-                    if (ZurueckZumMenue())
+                    if (Program.AskYesNo("Möchtest du zum Mathemenü zurückkehren?"))
                     {
                         return true; // zurück ins Mathemenü
                     }
 
                     // Falls nicht, frage nach Hauptmenü, sonst beende
-                    if (ZumHauptmenue())
+                    if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
                     {
                         return true; // zurück ins Hauptmenü (Mathemenü beendet)
                     }
@@ -141,17 +141,6 @@ namespace Konsolenrechner_2._0
                 }
             }
         }
-
-        // --- Lokale Hilfsmethoden ---
-        private bool AskYesNo(string prompt)
-        {
-            Console.WriteLine(prompt);
-            return (Console.ReadLine() ?? string.Empty).Trim().ToLower() == "j";
-        }
-
-        private bool ZurueckZumMenue() => AskYesNo("Möchtest du zum Mathemenü zurückkehren? (j/n)");
-
-        private bool ZumHauptmenue() => AskYesNo("Möchtest du zum Hauptmenü zurückkehren? (j/n)");
     }
 }
 

@@ -30,10 +30,21 @@ namespace Konsolenrechner2
         {
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             string dir = Path.Combine(appData, "Konsolenrechner2");
-            Directory.CreateDirectory(dir);
-            historyFile = Path.Combine(dir, "history.txt");
 
-            LadeHistory();
+            try
+            {
+                Directory.CreateDirectory(dir);
+                historyFile = Path.Combine(dir, "history.txt");
+
+                LadeHistory();
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Datei-/Verzeichniszugriffsfehler beim Initialisieren der Historie.
+                // Historie im Speicher bleibt leer, Programm soll weiterlaufen.
+                Console.WriteLine($"Warnung: Historie konnte nicht initialisiert werden: {ex.Message}");
+                historyFile = Path.Combine(dir, "history.txt");
+            }
         }
 
         /// <summary>
@@ -46,9 +57,17 @@ namespace Konsolenrechner2
         /// </remarks>
         private void LadeHistory()
         {
-            if (File.Exists(historyFile))
+            try
             {
-                history.AddRange(File.ReadAllLines(historyFile));
+                if (File.Exists(historyFile))
+                {
+                    history.AddRange(File.ReadAllLines(historyFile));
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Console.WriteLine($"Warnung: Rechenhistorie konnte nicht geladen werden: {ex.Message}");
+                // Falls Laden fehlschlägt, einfach mit leerer Historie weitermachen
             }
         }
 
@@ -59,12 +78,24 @@ namespace Konsolenrechner2
         /// <remarks>
         /// Der Eintrag wird zuerst in den internen Speicher übernommen und
         /// anschließend am Ende der Datei angehängt. Bei Dateizugriffsfehlern
-        /// wird eine entsprechende Ausnahme ausgelöst (z. B. <see cref="IOException"/>).
+        /// wird die Meldung geloggt, das Programm aber nicht beendet.
         /// </remarks>
         public void Add(string eintrag)
         {
+            if (eintrag == null) throw new ArgumentNullException(nameof(eintrag));
+
+            // Zuerst in den Speicher übernehmen, damit die Historie auch bei Schreibfehlern konsistent bleibt
             history.Add(eintrag);
-            File.AppendAllText(historyFile, eintrag + Environment.NewLine);
+
+            try
+            {
+                File.AppendAllText(historyFile, eintrag + Environment.NewLine);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Schreibfehler protokollieren, aber nicht werfen — Historie im Speicher bleibt erhalten
+                Console.WriteLine($"Fehler beim Schreiben der Rechenhistorie in die Datei: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -102,7 +133,18 @@ namespace Konsolenrechner2
         public void Loeschen(bool inMemory = true, bool inFile = true)
         {
             if (inMemory) history.Clear();
-            if (inFile && File.Exists(historyFile)) File.Delete(historyFile);
+
+            if (inFile)
+            {
+                try
+                {
+                    if (File.Exists(historyFile)) File.Delete(historyFile);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    Console.WriteLine($"Fehler beim Löschen der Historie-Datei: {ex.Message}");
+                }
+            }
         }
 
         /// <summary>
