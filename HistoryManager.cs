@@ -1,0 +1,114 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace Konsolenrechner2
+{
+    /// <summary>
+    /// Verwaltet die Rechenhistorie der Anwendung.
+    /// </summary>
+    /// <remarks>
+    /// Die Historie wird sowohl im Speicher als auch in einer Datei unter
+    /// %APPDATA%\Konsolenrechner2\history.txt gespeichert. Beim Erstellen
+    /// des <see cref="HistoryManager"/> wird die vorhandene Datei geladen.
+    /// Schreibzugriffe an die Datei erfolgen append-weise.
+    /// </remarks>
+    public class HistoryManager
+    {
+        private readonly string historyFile;
+        private readonly List<string> history = new List<string>();
+
+        /// <summary>
+        /// Initialisiert eine neue Instanz des <see cref="HistoryManager"/>.
+        /// </summary>
+        /// <remarks>
+        /// Legt das Verzeichnis im Benutzer-Application-Data-Ordner an und
+        /// lädt gegebenenfalls vorhandene Einträge aus der Datei in den
+        /// internen Speicher.
+        /// </remarks>
+        public HistoryManager()
+        {
+            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string dir = Path.Combine(appData, "Konsolenrechner2");
+            Directory.CreateDirectory(dir);
+            historyFile = Path.Combine(dir, "history.txt");
+
+            LadeHistory();
+        }
+
+        /// <summary>
+        /// Lädt die vorhandene Rechenhistorie aus der Datei in das interne Speicher-Listfeld.
+        /// </summary>
+        /// <remarks>
+        /// Wenn die Datei nicht existiert, wird nichts unternommen. Vorhandene Zeilen der
+        /// Datei werden unverändert in die Liste übernommen. Diese Methode wird beim
+        /// Erstellen des <see cref="HistoryManager"/> aufgerufen, um den internen Zustand zu initialisieren.
+        /// </remarks>
+        private void LadeHistory()
+        {
+            if (File.Exists(historyFile))
+            {
+                history.AddRange(File.ReadAllLines(historyFile));
+            }
+        }
+
+        /// <summary>
+        /// Fügt einen Eintrag zur Historie hinzu und schreibt ihn in die Datei.
+        /// </summary>
+        /// <param name="eintrag">Der hinzuzufügende Historieneintrag (z. B. "2 + 2 = 4").</param>
+        /// <remarks>
+        /// Der Eintrag wird zuerst in den internen Speicher übernommen und
+        /// anschließend am Ende der Datei angehängt. Bei Dateizugriffsfehlern
+        /// wird eine entsprechende Ausnahme ausgelöst (z. B. <see cref="IOException"/>).
+        /// </remarks>
+        public void Add(string eintrag)
+        {
+            history.Add(eintrag);
+            File.AppendAllText(historyFile, eintrag + Environment.NewLine);
+        }
+
+        /// <summary>
+        /// Gibt die gesamte Rechenhistorie auf der Konsole aus.
+        /// </summary>
+        /// <remarks>
+        /// Wenn keine Einträge vorhanden sind, wird eine entsprechende Meldung
+        /// ausgegeben.
+        /// </remarks>
+        public void Anzeigen()
+        {
+            if (history.Count == 0)
+            {
+                Console.WriteLine("Keine Rechenhistorie vorhanden.");
+                return;
+            }
+
+            Console.WriteLine("------------ Rechenhistorie ------------");
+            foreach (var eintrag in history)
+            {
+                Console.WriteLine(eintrag);
+            }
+            Console.WriteLine("---------------------------------------");
+        }
+
+        /// <summary>
+        /// Löscht die gespeicherte Historie im Speicher und/oder in der Datei.
+        /// </summary>
+        /// <param name="inMemory">Wenn <c>true</c>, wird die interne Liste geleert.</param>
+        /// <param name="inFile">Wenn <c>true</c>, wird die Datei aus dem Dateisystem gelöscht.</param>
+        /// <remarks>
+        /// Beide Operationen sind unabhängig voneinander. Beim Löschen der Datei
+        /// wird vorab geprüft, ob die Datei überhaupt existiert.
+        /// </remarks>
+        public void Loeschen(bool inMemory = true, bool inFile = true)
+        {
+            if (inMemory) history.Clear();
+            if (inFile && File.Exists(historyFile)) File.Delete(historyFile);
+        }
+
+        /// <summary>
+        /// Prüft, ob die Historie keine Einträge enthält.
+        /// </summary>
+        /// <returns><c>true</c>, wenn keine Einträge vorhanden sind; sonst <c>false</c>.</returns>
+        public bool IstLeer() => history.Count == 0;
+    }
+}
