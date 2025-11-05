@@ -29,7 +29,13 @@ namespace Konsolenrechner2
             while (true)
             {
                 // Menüausgabe: Übersicht der verfügbaren Operationen
-                Console.WriteLine("Wähle bitte aus: \n(1) Addieren:  \n(2) Subtrahieren:  \n(3) Multiplizieren:  \n(4) Dividieren: \n(5) Potenzieren: ");
+                Console.WriteLine("Wähle bitte aus:");
+                Console.WriteLine("(1) Addieren: ");
+                Console.WriteLine("(2) Subtrahieren: ");
+                Console.WriteLine("(3) Multiplizieren: ");
+                Console.WriteLine("(4) Dividieren: ");      
+                Console.WriteLine("(5) Potenzieren: ");
+                Console.WriteLine("(6) Wurzelziehen: ");
                 Console.Write("Auswahl: ");
                 // Lesen der Benutzereingabe; Null-sichere Verarbeitung durch Null-Koaleszenz
                 string auswahl = (Console.ReadLine() ?? string.Empty).ToLower();
@@ -67,7 +73,7 @@ namespace Konsolenrechner2
                         int wert4 = EingabeHelper.EingabeInt("zweite Zahl: ");
 
                         // Aufruf der Subtraktionsmethode
-                        int summe2 = Rechner.Subrahiere(wert3, wert4);
+                        int summe2 = Rechner.Subtrahiere(wert3, wert4);
                         Console.WriteLine("Subtrahiert ergibt das: " + summe2);
                         Console.WriteLine("möchtest du zurück zum Mathemenü? (j/n)");
                         if ((Console.ReadLine() ?? string.Empty).ToLower() != "j")
@@ -141,6 +147,24 @@ namespace Konsolenrechner2
                         }
                         break;
 
+                    case "6":
+
+                        // Wurzelziehen: Eingabe zweier double-Werte
+                        Console.WriteLine("gebe bitte deine erste Zahl ein: ");
+                        double wert11 = EingabeHelper.EingabeDouble("erste Zahl: ");
+                        Console.WriteLine("Gebe bitte 2 für Quadratwurzel oder 3 für Kubikwurzel ein: ");
+                        double wert12 = EingabeHelper.EingabeDouble("zweite Zahl: ");
+
+                        //wurzel wird berechnet 
+                        double summe6 = Rechner.WurzelZiehen(wert11, wert12);
+                        Console.WriteLine("Die Wurzel ergibt: " + summe6);
+                        Console.WriteLine("möchtest du zurück zum Mathemenü? (j/n)");
+                        if ((Console.ReadLine() ?? string.Empty).ToLower() != "j")
+                        {
+                            Console.WriteLine("Programm wird beendet...");
+                            return;
+                        }
+                        break;
                     default:
                         // Ungültige Eingabe: Menü erneut anzeigen
                         Console.WriteLine("Ungültige Eingabe!");
@@ -167,7 +191,7 @@ namespace Konsolenrechner2
                 Console.WriteLine("1 - Mathematische Operationen");
                 Console.WriteLine("2 - Programm beenden");
                 Console.Write("Auswahl: ");
-                string eingabe = Console.ReadLine();
+                string eingabe = (Console.ReadLine() ?? string.Empty);
 
                 switch (eingabe)
                 {
