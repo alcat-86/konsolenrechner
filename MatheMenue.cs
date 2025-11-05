@@ -50,6 +50,7 @@ namespace Konsolenrechner_2._0
                 Console.WriteLine("(8) Rechenhistorie anzeigen");
                 Console.WriteLine("(9) Rechenhistorie löschen");
                 Console.WriteLine("(10) Zurück zum Hauptmenü");
+                Console.WriteLine("(11) letzte Rechnung wiederholen");
                 Console.Write("Auswahl: ");
                 string auswahl = (Console.ReadLine() ?? string.Empty).Trim().ToLower();
 
@@ -168,6 +169,10 @@ namespace Konsolenrechner_2._0
                             else
                                 return false; // Programm beenden
 
+                        case "11":
+                            Rechenwiederholung.WiederholeLetzteBerechnung(historyManager);
+                            break;
+
                         default:
                             Console.WriteLine("Ungültige Eingabe!");
                             break;
@@ -195,5 +200,7 @@ namespace Konsolenrechner_2._0
                 }
             }
         }
+
+
     }
 }

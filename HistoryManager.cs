@@ -156,5 +156,15 @@ namespace Konsolenrechner2
         /// </summary>
         /// <returns><c>true</c>, wenn keine Einträge vorhanden sind; sonst <c>false</c>.</returns>
         public bool IstLeer() => history.Count == 0;
+
+        /// <summary>
+        /// Gibt den letzten Eintrag aus der Historie zurück.
+        /// </summary>
+        /// <returns>Den letzten Historieneintrag oder <c>null</c>, wenn keine Einträge vorhanden sind.</returns>
+        public string? GetLetzterEintrag()
+        {
+            if (history.Count == 0) return null;
+            return history[history.Count - 1];
+        }
     }
 }

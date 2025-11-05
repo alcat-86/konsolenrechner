@@ -42,6 +42,7 @@ Die mathematischen Operationen wurden aus `Program.cs` in separate Klassen ausge
   8. Rechenhistorie anzeigen
   9. Rechenhistorie löschen  
   10. Zurück zum Hauptmenü
+  11. Letzte Rechnung wiederholen (neue Funktion)
   
 #### `WissenschaftsMenue`-Klasse  
 - **Spezialisiert auf**: Fakultät, Trigonometrie (Sin/Cos/Tan), Logarithmen (ln, log10), Prozentrechnung
@@ -76,14 +77,21 @@ Die mathematischen Operationen wurden aus `Program.cs` in separate Klassen ausge
   - Dadurch werden ung�ltige Kombinationen (z. B. gerader Grad + negativer Radikand, bzw. Grad = 0) bereits vor dem Aufruf von `Rechner.WurzelZiehen` abgefangen.
   - Historieneintrag und Konsolenausgabe verwenden nun die Reihenfolge `Radikand^(1/Grad)`.
 
-### UIHelper-Integration & Code-Refactoring:
+### UIHelper-Integration & Code-Refactoring
 - **Zentralisierung**: Alle Ja/Nein-Abfragen verwenden konsistent `UIHelper`-Methoden
-- **Eliminierung von Duplikaten**: Entfernung redundanter `AskYesNo`-Implementierungen 
+- **Eliminierung von Duplikaten**: Entfernung redundanter `AskYesNo`-Implementierungen
 - **Standardisierte Methoden**:
   - `UIHelper.ConfirmStayInMenu()` — "Möchtest du im Mathemenü bleiben?"
   - `UIHelper.ConfirmReturnToMain()` — "Möchtest du zum Hauptmenü zurückkehren?"
   - `UIHelper.AskYesNo(prompt)` — Flexible Ja/Nein-Abfragen
 - **Vorteile**: Bessere Wartbarkeit, konsistente UX, zentrale Änderungsmöglichkeiten
+
+### Neue Wiederholungs-Funktionalität
+- **`Rechenwiederholung`-Klasse**: Statische Methoden zur Wiederholung der letzten Berechnung
+- **Integration**: Option 11 im Mathemenü für schnelle Wiederholung
+- **Sicherheit**: Null-sichere Implementierung mit `HistoryManager`-Parameter
+- **Benutzerfreundlich**: Zeigt letzte Berechnung an und fragt nach Bestätigung
+- **Erweiterbar**: Grundlage für zukünftige automatische Wiederholungslogik
 
 ### Logging & Fehlerprotokollierung:
 - **Globaler Logger**: `Logger.Default` für zentrale Protokollierung
@@ -147,6 +155,7 @@ Mathemenü — bitte wähle eine Option:
 (8) Rechenhistorie anzeigen
 (9) Rechenhistorie löschen
 (10) Zurück zum Hauptmenü
+(11) letzte Rechnung wiederholen
 ```
 
 ## Technische Hinweise
@@ -165,4 +174,5 @@ Mathemenü — bitte wähle eine Option:
 - `EingabeHelper.cs` — Eingabevalidierung
 - `Rechner.cs` — Berechnungslogik
 - `HistoryManager.cs` — Persistente Rechenhistorie
+- `Rechenwiederholung.cs` — Wiederholung der letzten Berechnung
 - `Logger.cs` — Fehlerprotokollierung
