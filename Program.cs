@@ -148,7 +148,7 @@ namespace Konsolenrechner2
                         break;
 
                     case "6":
-
+//test
                         // Wurzelziehen: Eingabe zweier double-Werte
                         Console.WriteLine("gebe bitte deine erste Zahl ein: ");
                         double wert11 = EingabeHelper.EingabeDouble("erste Zahl: ");
