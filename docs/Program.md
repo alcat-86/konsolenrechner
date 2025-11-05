@@ -58,6 +58,11 @@ Aktualisierungen (neu)
   - Dadurch werden ungültige Kombinationen (z. B. gerader Grad + negativer Radikand, bzw. Grad = 0) bereits vor dem Aufruf von `Rechner.WurzelZiehen` abgefangen.
   - Historieneintrag und Konsolenausgabe verwenden nun die Reihenfolge `Radikand^(1/Grad)`.
 
+- Logging & Fehlerprotokollierung:
+  - Ein globaler Logger wurde ergänzt: `Logger.Default`.
+  - Alle relevanten Catch-Blöcke in `Program.cs`, `MatheMenue.cs`, `HistoryManager.cs` und `WissenschaftsMenue.cs` schreiben nun zusätzlich zur Konsolenausgabe die Ausnahmeinformationen in die Datei `%APPDATA%\\Konsolenrechner2\\log.txt`.
+  - Ziel: Unabhängig von der Konsole werden unerwartete Fehler zentral persistent protokolliert, damit sie später nachverfolgt werden können. Das Logging ist fehlertolerant: Fehler beim Schreiben ins Log dürfen das Programm nicht zum Absturz bringen.
+
 Bekannte Randfälle und Hinweise
 
 - Menü-Text vs. Implementierung:
@@ -66,6 +71,7 @@ Bekannte Randfälle und Hinweise
 - Fehlerfälle und Validierung:
   - `Rechner.WurzelZiehen(double a, double b)` verwendet intern `Math.Pow(a, 1.0 / b)`. Die Eingabevalidierung in `EingabeHelper` reduziert die Wahrscheinlichkeit von `NaN`-Ergebnissen (z. B. bei geradem Grad und negativem Radikand).
   - Bei Division durch 0 schreibt das Programm `undefined` in die Historie.
+  - I/O-Fehler beim Schreiben der Historie werden in die Konsole ausgegeben und zusätzlich mit `Logger.Default` protokolliert.
 
 - Verhalten der Rückfragen:
   - Die Methoden `ZurueckZumMenue()` und `ZumHauptmenue()` werten einzig die Eingabe `"j"` (nach .ToLower()) als Zustimmung. Jegliche andere Eingabe wird als "nein" interpretiert.
@@ -74,7 +80,8 @@ Empfehlungen / mögliche Verbesserungen
 
 - Validierung erweitern: Weitere Prüfungen (z. B. ganzzahliger Wurzelgrad falls erforderlich) könnten ergänzt werden, falls gewisse Operationen nur mit Integer-Graden sinnvoll sind.
 - Menüführung: Rückfragen und Menütexte vereinheitlichen (z. B. konsistente Formulierungen für Ja/Nein-Abfragen).
-- Fehlerbehandlung: Historie-Schreiboperationen können IO-Fehler werfen; erwägen, Schreibfehler sauber zu behandeln und dem Benutzer eine Rückmeldung zu geben.
+- Fehlerbehandlung: Historie-Schreiboperationen und Log-Schreiboperationen können IO-Fehler werfen; erwägen, dem Benutzer mehr Kontext oder Wiederholungsoptionen zu geben.
+- Log-Level: Einfache Level wie `INFO`/`WARN`/`ERROR` könnten als Präfix in `Logger.Add` ergänzt werden, um die Auswertung der Logdatei zu erleichtern.
 - Tests: Unit-Tests für `Rechner` und Integrationstests für `HistoryManager`-Dateizugriff sind empfehlenswert.
 
 Beispielausgabe
