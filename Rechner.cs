@@ -3,8 +3,53 @@
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Statische Hilfsklasse mit grundlegenden und erweiterten Rechenoperationen.
+    /// Zentrale Berechnungsklasse für alle mathematischen Operationen des Konsolenrechners.
     /// </summary>
+    /// <remarks>
+    /// Diese statische Klasse bildet das mathematische Herzstück der Anwendung und implementiert
+    /// alle verfügbaren Rechenoperationen. Sie ist bewusst zustandslos gehalten, um eine
+    /// einfache und zuverlässige Nutzung aus verschiedenen Menüklassen zu ermöglichen.
+    /// 
+    /// **Funktionsgruppen:**
+    /// 
+    /// 1. **Grundrechenarten** (Integer-basiert für exakte Ergebnisse):
+    ///    - Addition, Subtraktion, Multiplikation
+    ///    - Division (Double-basiert für Dezimalergebnisse)
+    ///    - Potenzierung mit ganzzahligen Exponenten
+    /// 
+    /// 2. **Erweiterte Operationen**:
+    ///    - Wurzelziehen mit validierter Eingabe und Fehlerbehandlung
+    ///    - Fakultätsberechnung für kombinatorische Operationen
+    /// 
+    /// 3. **Wissenschaftliche Funktionen**:
+    ///    - Trigonometrie (Sin, Cos, Tan) mit Grad-zu-Radiant-Konvertierung
+    ///    - Logarithmen (natürlich und zur Basis 10)
+    ///    - Prozentrechnung für alltägliche Berechnungen
+    /// 
+    /// **Design-Prinzipien:**
+    /// - Statische Methoden für einfache Verwendung ohne Instantiierung
+    /// - Klare Trennung zwischen Integer- und Double-Operationen
+    /// - Robuste Fehlerbehandlung mit NaN-Rückgaben bei ungültigen Eingaben
+    /// - Konsistente Parameter-Benennung (a, b für Operanden; grad für Winkel)
+    /// - Ausführliche XML-Dokumentation für alle öffentlichen Methoden
+    /// 
+    /// **Integration im Projekt:**
+    /// - Wird von MatheMenue.cs für Grundoperationen verwendet
+    /// - Wird von WissenschaftsMenue.cs für erweiterte Funktionen genutzt
+    /// - Ergebnisse werden automatisch in HistoryManager protokolliert
+    /// - Fehlerfälle werden über Logger.Default protokolliert
+    /// 
+    /// **Mathematische Besonderheiten:**
+    /// - Wurzelziehen implementiert Realitätsprüfung (gerade Wurzeln negativer Zahlen)
+    /// - Trigonometrische Funktionen arbeiten mit Grad (benutzerfreundlicher als Radiant)
+    /// - Division durch Null wird gemäß IEEE-754 Standard behandelt (±Infinity)
+    /// - Fakultät ist auf long begrenzt (praktische Obergrenze bei ~20!)
+    /// 
+    /// Ursprüngliche Implementierung: Oktober 2025
+    /// Erweitert um wissenschaftliche Funktionen: Oktober 2025  
+    /// Wurzel-Validierung hinzugefügt: Oktober 2025
+    /// Letzte Aktualisierung: November 2025 - Umfassende Dokumentation
+    /// </remarks>
     public static class Rechner
     {
         // === Grundoperationen ===

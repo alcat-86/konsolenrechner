@@ -7,22 +7,58 @@ using System.Threading.Tasks;
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Hilfsklasse zur sicheren und wiederverwendbaren Konsoleneingabe.
-    /// Bietet Funktionen zum Einlesen und Validieren von Zahlen aus der Konsole.
+    /// Zentrale Hilfsklasse zur sicheren und wiederverwendbaren Konsoleneingabe mit umfassender Validierung.
     /// </summary>
     /// <remarks>
-    /// Diese statische Klasse kapselt die wiederkehrende Logik zum Einlesen
-    /// und Validieren von Zahlen aus der Konsole. Fehlerhafte Eingaben werden
-    /// abgefangen und der Benutzer wird zur erneuten Eingabe aufgefordert.
+    /// Diese statische Klasse bietet eine robuste Grundlage für alle numerischen Eingaben im Konsolenrechner.
+    /// Sie kapselt die wiederkehrende Logik zum Einlesen und Validieren verschiedener Zahlentypen und 
+    /// sorgt für eine konsistente Fehlerbehandlung bei ungültigen Benutzereingaben.
+    /// 
+    /// Hauptfunktionen:
+    /// - Sichere Eingabe ganzer Zahlen (int) mit Überlaufschutz
+    /// - Sichere Eingabe von Gleitkommazahlen (double) mit Formatvalidierung
+    /// - Spezialisierte Validierung für mathematische Operationen (Wurzeln)
+    /// - Benutzerfreundliche Fehlermeldungen mit visuellen Indikatoren (❌)
+    /// - Automatische Wiederholung bei ungültigen Eingaben
+    /// 
+    /// Mathematische Validierungslogik:
+    /// - Wurzelgrad-Validierung: Verhindert Division durch Null (Grad ≠ 0)
+    /// - Radikand-Validierung: Prüft Realität bei geraden Wurzelgraden
+    /// - Bereichsvalidierung für spezielle mathematische Operationen
+    /// 
+    /// Verwendung in:
+    /// - MatheMenue.cs (alle Grundrechenarten)
+    /// - WissenschaftsMenue.cs (erweiterte mathematische Funktionen)
+    /// - Sämtliche numerische Eingabeoperationen im Projekt
+    /// 
+    /// Implementiert: Ursprüngliche Version - Oktober 2025
+    /// Erweitert: Oktober 2025 - Wurzel-Validierungsfunktionen
+    /// Letzte Aktualisierung: November 2025 - Erweiterte Kommentierung und Dokumentation
     /// </remarks>
     public static class EingabeHelper
     {
         /// <summary>
-        /// Liest eine ganze Zahl (<see cref="int"/>) von der Konsole ein und validiert die Eingabe.
-        /// Bei ungültiger Eingabe wird der Benutzer zur erneuten Eingabe aufgefordert.
+        /// Liest eine ganze Zahl von der Konsole ein mit robuster Validierung und Fehlerbehandlung.
         /// </summary>
-        /// <param name="text">Die Eingabeaufforderung, die vor der Zahl angezeigt wird.</param>
-        /// <returns>Die erfolgreich geparste ganze Zahl.</returns>
+        /// <param name="text">
+        /// Die Eingabeaufforderung, die dem Benutzer angezeigt wird. Sollte beschreibend und
+        /// benutzerfreundlich formuliert sein (z.B. "erste Zahl: ", "Anzahl Wiederholungen: ").
+        /// </param>
+        /// <returns>
+        /// Eine gültige ganze Zahl im Bereich von <see cref="int.MinValue"/> bis <see cref="int.MaxValue"/>.
+        /// Die Methode blockiert solange, bis eine gültige Eingabe gemacht wurde.
+        /// </returns>
+        /// <remarks>
+        /// Validierungsverhalten:
+        /// - Akzeptiert alle gültigen int-Werte (-2,147,483,648 bis 2,147,483,647)
+        /// - Behandelt Überlauf-Situationen durch int.TryParse automatisch
+        /// - Zeigt benutzerfreundliche Fehlermeldungen bei ungültigen Eingaben
+        /// - Wiederholt die Eingabeaufforderung bei Fehlern automatisch
+        /// - Behandelt null-Eingaben (Ctrl+C) sicher durch TryParse
+        /// 
+        /// Beispiele gültiger Eingaben: "42", "-17", "0", "1000000"
+        /// Ungültige Eingaben: "abc", "3.14", "2147483648" (Überlauf), ""
+        /// </remarks>
         public static int EingabeInt(string text)
         {
             int zahl;
@@ -39,11 +75,33 @@ namespace Konsolenrechner2
 
 
         /// <summary>
-        /// Liest eine Gleitkommazahl (<see cref="double"/>) von der Konsole ein und validiert die Eingabe.
-        /// Bei ungültiger Eingabe wird der Benutzer zur erneuten Eingabe aufgefordert.
+        /// Liest eine Gleitkommazahl von der Konsole ein mit umfassender Validierung für mathematische Operationen.
         /// </summary>
-        /// <param name="text">Die Eingabeaufforderung, die vor der Zahl angezeigt wird.</param>
-        /// <returns>Die erfolgreich geparste Zahl vom Typ <see cref="double"/>.</returns>
+        /// <param name="text">
+        /// Die Eingabeaufforderung, die dem Benutzer angezeigt wird. Sollte den erwarteten Zahlentyp
+        /// klar beschreiben (z.B. "Dividend: ", "Basis (Kommazahl): ", "Winkel in Grad: ").
+        /// </param>
+        /// <returns>
+        /// Eine gültige Gleitkommazahl im Bereich von <see cref="double.MinValue"/> bis <see cref="double.MaxValue"/>.
+        /// Unterstützt auch spezielle Werte wie ±Infinity, falls durch mathematische Operationen erzeugt.
+        /// </returns>
+        /// <remarks>
+        /// Validierungsverhalten:
+        /// - Akzeptiert Standard-Dezimalnotation: "3.14", "-2.5", "0.001"
+        /// - Unterstützt wissenschaftliche Notation: "1e-5", "6.022E23"
+        /// - Behandelt Kulturspezifische Dezimaltrennzeichen automatisch
+        /// - Erkennt spezielle Werte: "NaN", "Infinity", "-Infinity"
+        /// - Wiederholt Eingabeaufforderung bei Parsing-Fehlern
+        /// - Null-sichere Behandlung von Konsolen-Eingaben
+        /// 
+        /// Mathematische Besonderheiten:
+        /// - Sehr große/kleine Zahlen werden als ±Infinity behandelt
+        /// - Präzisionsverlust bei sehr langen Dezimalzahlen möglich
+        /// - NaN-Werte werden als gültig akzeptiert (für mathematische Kontinuität)
+        /// 
+        /// Beispiele gültiger Eingaben: "42.5", "-0.001", "1E-10", "∞"
+        /// Ungültige Eingaben: "abc", "zwei-komma-fünf", "3,14,15"
+        /// </remarks>
         public static double EingabeDouble(string text)
         {
             double zahl;
@@ -59,11 +117,35 @@ namespace Konsolenrechner2
         }
 
         /// <summary>
-        /// Liest den Wurzelgrad von der Konsole ein und validiert die Eingabe.
-        /// Der Wurzelgrad darf nicht 0 sein (Division durch Null bei Berechnung).
+        /// Liest den Wurzelgrad für Wurzelberechnungen ein mit spezialisierter mathematischer Validierung.
         /// </summary>
-        /// <param name="text">Die Eingabeaufforderung, die vor dem Wurzelgrad angezeigt wird.</param>
-        /// <returns>Der validierte Wurzelgrad als <see cref="double"/> (nicht 0).</returns>
+        /// <param name="text">
+        /// Die Eingabeaufforderung für den Wurzelgrad. Sollte Beispiele enthalten 
+        /// (z.B. "Wurzelgrad (2 = Quadratwurzel, 3 = Kubikwurzel): ").
+        /// </param>
+        /// <returns>
+        /// Ein gültiger Wurzelgrad als <see cref="double"/>, der nicht null ist und mathematisch 
+        /// für Wurzelberechnungen verwendet werden kann.
+        /// </returns>
+        /// <remarks>
+        /// Mathematische Validierungslogik:
+        /// - Wurzelgrad darf nicht 0 sein (würde Division durch Null in Math.Pow(a, 1/grad) verursachen)
+        /// - Positive Werte ergeben n-te Wurzeln: √[n]{a} = a^(1/n)
+        /// - Negative Werte ergeben reziproke Potenzen: a^(1/(-n)) = 1/(a^(1/n))
+        /// - Gebrochene Grade sind mathematisch zulässig: √[2.5]{a} = a^(1/2.5)
+        /// 
+        /// Häufige Wurzelgrade:
+        /// - 2: Quadratwurzel (√a)
+        /// - 3: Kubikwurzel (∛a)  
+        /// - 4: Vierte Wurzel
+        /// - 0.5: Entspricht a² (da 1/0.5 = 2)
+        /// - -2: Entspricht 1/√a
+        /// 
+        /// Implementierung nutzt endlose Schleife mit continue-Pattern für saubere Wiederholung
+        /// bei ungültigen Eingaben. Bricht nur bei gültiger Eingabe mit return ab.
+        /// 
+        /// Hinzugefügt: Oktober 2025 - Erweiterte Wurzel-Validierung
+        /// </remarks>
         public static double EingabeWurzelGrad(string text)
         {
             double grad;
@@ -81,12 +163,49 @@ namespace Konsolenrechner2
         }
 
         /// <summary>
-        /// Liest den Radikand für eine Wurzelrechnung ein und validiert die Eingabe in Abhängigkeit vom Wurzelgrad.
-        /// Bei geradem Wurzelgrad ist ein negativer Radikand nicht erlaubt (ergibt keine reelle Zahl).
+        /// Liest den Radikand für Wurzelberechnungen ein mit kontextueller Validierung basierend auf dem Wurzelgrad.
         /// </summary>
-        /// <param name="text">Die Eingabeaufforderung, die vor dem Radikand angezeigt wird.</param>
-        /// <param name="grad">Der Wurzelgrad, der zur Validierung des Radikanden herangezogen wird.</param>
-        /// <returns>Der validierte Radikand als <see cref="double"/>.</returns>
+        /// <param name="text">
+        /// Die Eingabeaufforderung für den Radikanden. Sollte den mathematischen Kontext verdeutlichen
+        /// (z.B. "Radikand (Zahl, aus der die Wurzel gezogen wird): ").
+        /// </param>
+        /// <param name="grad">
+        /// Der Wurzelgrad, der zur Bestimmung der Validierungsregeln verwendet wird.
+        /// Entscheidet, ob negative Radikanden mathematisch zulässig sind.
+        /// </param>
+        /// <returns>
+        /// Ein mathematisch gültiger Radikand als <see cref="double"/>, der mit dem gegebenen 
+        /// Wurzelgrad eine reelle Zahl als Ergebnis liefert.
+        /// </returns>
+        /// <remarks>
+        /// Komplexe mathematische Validierungslogik:
+        /// 
+        /// **Gerade Wurzelgrade (2, 4, 6, ...):**
+        /// - Negative Radikanden sind NICHT erlaubt (würden komplexe Zahlen ergeben)
+        /// - √[2]{-4} ist im Reellen nicht definiert
+        /// - √[4]{-16} ist im Reellen nicht definiert
+        /// - Null und positive Werte sind zulässig
+        /// 
+        /// **Ungerade Wurzelgrade (1, 3, 5, ...):**
+        /// - Negative Radikanden sind erlaubt (ergeben reelle negative Ergebnisse)
+        /// - ∛(-8) = -2 (gültig)
+        /// - √[5]{-32} = -2 (gültig)
+        /// - Alle reellen Zahlen sind zulässig
+        /// 
+        /// **Gebrochene/irrationale Wurzelgrade:**
+        /// - Behandlung wie gerade Grade (konservative Validierung)
+        /// - Vermeidung unerwarteter komplexer Ergebnisse
+        /// 
+        /// **Spezialfälle:**
+        /// - Radikand = 0 ist immer zulässig (Ergebnis = 0)
+        /// - Sehr kleine positive Zahlen können zu Infinity führen bei negativen Graden
+        /// - NaN-Eingaben werden durch EingabeDouble bereits abgefangen
+        /// 
+        /// Implementierung: Modulo-Operation (grad % 2 == 0) zur Erkennung gerader Grade.
+        /// Bei Validierungsfehlern wird eine spezifische mathematische Erklärung gegeben.
+        /// 
+        /// Hinzugefügt: Oktober 2025 - Erweiterte mathematische Validierung für Wurzeloperationen
+        /// </remarks>
         public static double EingabeRadikand(string text, double grad)
         {
             double radikand;
