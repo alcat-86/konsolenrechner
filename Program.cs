@@ -93,7 +93,7 @@ namespace Konsolenrechner2
         /// </remarks>
         static void AnzeigenHistory()
         {
-         if (history.Count == 0)
+            if (history.Count == 0)
             {
                 Console.WriteLine("Keine Rechenhistorie vorhanden.");
                 return;
@@ -116,13 +116,75 @@ namespace Konsolenrechner2
         /// auch In-Memory-Einträge gelöscht werden sollen, muss zusätzlich
         /// <c>history.Clear()</c> aufgerufen werden.
         /// </remarks>
+        /// 
+        static bool Bestaetigung(string frage)
+{
+    Console.WriteLine(frage + " (j/n)");
+    return (Console.ReadLine() ?? "").ToLower() == "j";
+}
           static void LoescheHistory()
-        {
-            string dateiPfad = "history.txt";
-            if (File.Exists(dateiPfad))
+        {   while (true)
             {
-                File.Delete(dateiPfad);
-            }
+                Console.WriteLine("Wähle bitte aus folgenden Optionen:");
+                Console.WriteLine("(1) Nur In-Memory-Historie löschen");
+                Console.WriteLine("(2) Nur Datei-Historie löschen");
+                Console.WriteLine("(3) Beide Historien löschen");
+                Console.WriteLine("(4) Zurück zum Mathemenü");
+                Console.Write("Auswahl: ");
+
+                string auswahl = Console.ReadLine();
+                switch (auswahl)
+                {
+                    case "1":
+                        if (Bestaetigung("Sind Sie sicher, dass Sie die In-Memory-Historie löschen möchten?"))
+                        {
+                            history.Clear();
+                        
+                            Console.WriteLine("In-Memory-Historie gelöscht.");
+                        }
+                        else ZurueckZumMenue();
+                        return;
+                    case "2":
+                        Console.WriteLine("Sind Sie sich sicher, dass Sie die In-Memory-Historie löschen möchten? (j/n)");
+                        string bestaetigung = Console.ReadLine() ?? "";
+                        if (bestaetigung.ToLower() == "j")
+                        {
+                            string dateiPfad = "history.txt";
+                            if (File.Exists(dateiPfad))
+                            {
+                                File.Delete(dateiPfad);
+                                Console.WriteLine("Datei-Historie gelöscht.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Keine Datei-Historie zum Löschen gefunden.");
+                            }
+                        }
+                        else ZurueckZumMenue();
+                    return;
+
+                    case "3":
+                        Console.WriteLine("Sind Sie sich sicher, dass Sie die In-Memory-Historie löschen möchten? (j/n)");
+                        string bestaetigung = Console.ReadLine() ?? "";
+                        if (bestaetigung.ToLower() == "j")
+                        {
+                            history.Clear();
+                            string dateiPfad2 = "history.txt";
+                            if (File.Exists(dateiPfad2))
+                            {
+                                File.Delete(dateiPfad2);
+                            }
+                            Console.WriteLine("Beide Historien gelöscht.");
+                        }
+                        else ZurueckZumMenue();
+                        return;
+                    case "4":
+                        return; // Zurück zum Mathemenü
+                    default:
+                        Console.WriteLine("Ungültige Eingabe! Bitte erneut versuchen.");
+                        return;
+                }
+            }       
         }
 
         /// <summary>
@@ -159,7 +221,6 @@ namespace Konsolenrechner2
                 Console.WriteLine("(6) Wurzelziehen: ");
                 Console.WriteLine("(7) Rechenhistorie anzeigen: ");
                 Console.WriteLine("(8) Rechenhistorie löschen: ");
-                Console.WriteLine("(9) Rechenhistorie-Datei löschen: ");
                 Console.Write("Auswahl: ");
                 // Lesen der Benutzereingabe; Null-sichere Verarbeitung durch Null-Koaleszenz
                 string auswahl = (Console.ReadLine() ?? string.Empty).ToLower();
@@ -325,25 +386,10 @@ namespace Konsolenrechner2
 
                     case "8":
 
-                        history.Clear();
-                  
-                        Console.WriteLine("Rechenhistorie wurde gelöscht.");
-                        if (!ZurueckZumMenue())
-                        {
-                            Console.WriteLine("Programm wird beendet...");
-                            return;
-                        }
-                           break;
-                    case "9":       
-                        LoescheHistory();   
-                        Console.WriteLine("Rechenhistorie-Datei wurde gelöscht.");
-                        if (!ZurueckZumMenue())
-                        {
-                            Console.WriteLine("Programm wird beendet...");
-                            return;
-                        }   
-                        break;
-
+                        LoescheHistory();
+                                   
+                                 break;
+                    
                     default:
                         // Ungültige Eingabe: Menü erneut anzeigen
                         Console.WriteLine("Ungültige Eingabe!");
