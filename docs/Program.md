@@ -1,97 +1,142 @@
-# Programmübersicht — `Program.cs`
+# ProgrammÃ¼bersicht â€” `Program.cs`
 
-Kurzbeschreibung
+## Kurzbeschreibung
 
-Das Programm `Program.cs` implementiert das Konsolen-Frontend für den "Konsolenrechner 2.0". Es stellt ein textbasiertes Haupt- und Mathe-Menü bereit, liest Benutzereingaben ein, ruft die Rechenlogik in `Rechner` auf und verwaltet die Rechenhistorie über `HistoryManager`.
+Das Programm `Program.cs` implementiert das Konsolen-Frontend fÃ¼r den "Konsolenrechner 2.0". Es stellt das HauptmenÃ¼ bereit und delegiert die mathematischen Operationen an separate MenÃ¼klassen (`MatheMenue`, `WissenschaftsMenue`). Die Rechenhistorie wird Ã¼ber `HistoryManager` verwaltet, und alle Benutzerinteraktionen verwenden konsistent den `UIHelper`.
 
-Wichtige Bestandteile
+## Wichtige Bestandteile
 
-- Klasse: `Program`
-  - Verantwortlich für Menüführung, Ein-/Ausgabe und Ablaufsteuerung.
+### Klasse: `Program`
+- **Verantwortlichkeit**: HauptmenÃ¼-Steuerung und Anwendungseingang
+- **Neue Architektur**: Delegiert komplexe Operationen an spezialisierte MenÃ¼klassen
 
-- Feld: `historyManager : HistoryManager`
-  - Gemeinsame Instanz für die Anwendung.
-  - Lädt beim Erzeugen vorhandene Historie aus `%APPDATA%\Konsolenrechner2\history.txt` und schreibt neue Einträge an das Ende der Datei.
+### Feld: `historyManager : HistoryManager`
+- Gemeinsame Instanz fÃ¼r die gesamte Anwendung
+- LÃ¤dt beim Erzeugen vorhandene Historie aus `%APPDATA%\Konsolenrechner2\history.txt`
+- Schreibt neue EintrÃ¤ge an das Ende der Datei
+- Behandelt I/O-Fehler mit Logging Ã¼ber `Logger.Default`
 
-- Methode: `ZurueckZumMenue()`
-  - Liest eine Konsolenzeile ein und wertet "j" (ja) als Zustimmung zum Zurückkehren ins Mathemenü aus.
-  - Rückgabe: `bool` — `true`, wenn der Benutzer "j" eingibt; sonst `false`.
-  - Null-sicher: verwendet Null-Koaleszenz bei `Console.ReadLine()`.
+### UI-Helper Integration
+- **`AskYesNo(string prompt)`**: Wrapper-Methode, delegiert an `UIHelper.AskYesNo()`
+- **`ZurueckZumMenue()`**: Verwendet `UIHelper` fÃ¼r konsistente Ja/Nein-Abfragen
+- **`ZumHauptmenue()`**: Nutzt `UIHelper.ConfirmReturnToMain()` fÃ¼r standardisierte RÃ¼ckfragen
 
-- Methode: `ZumHauptmenue()`
-  - Analog zu `ZurueckZumMenue()`, fragt aber explizit nach dem Zurückkehren ins Hauptmenü.
+### MenÃ¼-Delegation
+- **`MatheMenue`**: Separate Klasse fÃ¼r mathematische Operationen (Grundrechenarten, wissenschaftliche Funktionen)
+- **`WissenschaftsMenue`**: Spezialisierte Klasse fÃ¼r erweiterte mathematische Funktionen
+- **Alle MenÃ¼s** verwenden einheitlich `UIHelper` fÃ¼r Benutzerinteraktionen
 
-- Methode: `Mathemenue()`
-  - Hauptschleife für das Mathemenü. Zeigt Optionen, liest die Auswahl und führt die passende Aktion aus.
-  - Unterstützte Aktionen (gemäß Implementierung):
-    1. Addieren (`EingabeHelper.EingabeInt`, `Rechner.Addiere`)
-    2. Subtrahieren (`Rechner.Subtrahiere`)
-    3. Multiplizieren (`Rechner.Multipliziere`)
-    4. Dividieren (`Rechner.Dividiere`) — prüft Division durch 0
-    5. Potenzieren (`Rechner.Potenzieren`)
-    6. Wurzelziehen (`Rechner.WurzelZiehen`)
-    7. Wissenschaftliche Funktionen (Untermenü mit Fakultät, Sin/Cos/Tan, ln, log10, Prozentrechnung)
-    8. Rechenhistorie anzeigen (`historyManager.Anzeigen()`)
-    9. Rechenhistorie löschen (`historyManager.Loeschen()`)
-    10. Zurück zum Hauptmenü (fragt mit `ZumHauptmenue()` nach Bestätigung)
+### Neue Architektur: MenÃ¼-Klassen
+Die mathematischen Operationen wurden aus `Program.cs` in separate Klassen ausgelagert:
 
-  - Ablauf:
-    - Für Eingaben werden die Hilfsfunktionen in `EingabeHelper` benutzt, so dass ungültige Benutzereingaben zentral behandelt werden.
-    - Ergebnisse werden auf der Konsole ausgegeben und zusätzlich in die Historie geschrieben (`historyManager.Add(...)`).
-    - Nach den meisten Operationen wird der Benutzer gefragt, ob er zum Mathemenü zurückkehren möchte. Bei Ablehnung beendet die Methode die Ausführung und kehrt an den Aufrufer (häufig `Main`) zurück. In einigen Fällen (z. B. innerhalb des wissenschaftlichen Untermenüs) kann ein `return` das gesamte Programm beenden, je nach Aufrufkontext.
+#### `MatheMenue`-Klasse
+- **Verantwortlichkeit**: Grundlegende und erweiterte mathematische Operationen
+- **UnterstÃ¼tzte Aktionen**:
+  1. Addieren (`EingabeHelper.EingabeInt`, `Rechner.Addiere`)
+  2. Subtrahieren (`Rechner.Subtrahiere`) 
+  3. Multiplizieren (`Rechner.Multipliziere`)
+  4. Dividieren (`Rechner.Dividiere`) â€” prÃ¼ft Division durch 0
+  5. Potenzieren (`Rechner.Potenzieren`)
+  6. Wurzelziehen (`Rechner.WurzelZiehen`) â€” mit verbesserter Eingabevalidierung
+  7. Wissenschaftliche Funktionen (delegiert an `WissenschaftsMenue`)
+  8. Rechenhistorie anzeigen
+  9. Rechenhistorie lÃ¶schen  
+  10. ZurÃ¼ck zum HauptmenÃ¼
+  
+#### `WissenschaftsMenue`-Klasse  
+- **Spezialisiert auf**: FakultÃ¤t, Trigonometrie (Sin/Cos/Tan), Logarithmen (ln, log10), Prozentrechnung
+- **Integration**: Nahtlose RÃ¼ckkehr zum `MatheMenue` oder HauptmenÃ¼
 
-- Methode: `Main()`
-  - Startpunkt der Anwendung. Zeigt das Hauptmenü mit zwei Optionen:
-    - `1` — startet `Mathemenue()`
-    - `2` — beendet das Programm
+#### Verbesserter Ablauf:
+- **Eingabevalidierung**: Zentral Ã¼ber `EingabeHelper` mit spezialisierten Methoden fÃ¼r Wurzeln
+- **Fehlerbehandlung**: Umfassende Exception-Behandlung mit Logging
+- **UI-Konsistenz**: Alle MenÃ¼s verwenden `UIHelper` fÃ¼r einheitliche BenutzerfÃ¼hrung
+- **Historie-Integration**: Automatisches Protokollieren aller Berechnungen
 
-Aktualisierungen (neu)
+### Methode: `Main()`
+- **Startpunkt** der Anwendung mit erweitertem HauptmenÃ¼
+- **Optionen**:
+  - `1` â€” Mathematische Operationen (startet `MatheMenue`)
+  - `2` â€” Rechenhistorie anzeigen
+  - `3` â€” Rechenhistorie lÃ¶schen (mit Sicherheitsabfrage Ã¼ber `UIHelper`)
+  - `4` â€” Programm beenden
+- **Fehlerbehandlung**: Umfassende Try-Catch-BlÃ¶cke fÃ¼r I/O- und Zugriffsfehler
+- **Logging**: Unerwartete Fehler werden Ã¼ber `Logger.Default` protokolliert
 
-- Eingabe-Validierung für Wurzeln:
+## Aktuelle Architektur-Verbesserungen
+
+- Eingabe-Validierung fï¿½r Wurzeln:
   - Die Klasse `EingabeHelper` wurde um zwei Validierungsfunktionen erweitert:
-    - `EingabeWurzelGrad(string text)` — liest und validiert den Wurzelgrad; der Grad darf nicht `0` sein.
-    - `EingabeRadikand(string text, double grad)` — liest den Radikand und validiert ihn in Abhängigkeit vom Wurzelgrad (`grad`). Bei geradem Grad ist ein negativer Radikand nicht erlaubt (führt zu keinem reellen Ergebnis).
-  - Beide Methoden verwenden `EingabeDouble(...)` als Basis und geben aussagekräftige Fehlermeldungen bei ungültiger Eingabe.
+    - `EingabeWurzelGrad(string text)` ï¿½ liest und validiert den Wurzelgrad; der Grad darf nicht `0` sein.
+    - `EingabeRadikand(string text, double grad)` ï¿½ liest den Radikand und validiert ihn in Abhï¿½ngigkeit vom Wurzelgrad (`grad`). Bei geradem Grad ist ein negativer Radikand nicht erlaubt (fï¿½hrt zu keinem reellen Ergebnis).
+  - Beide Methoden verwenden `EingabeDouble(...)` als Basis und geben aussagekrï¿½ftige Fehlermeldungen bei ungï¿½ltiger Eingabe.
 
-- Änderung in `Mathemenue` (Fall 6 — Wurzelziehen):
-  - Die Eingabereihenfolge wurde angepasst: zuerst wird der Wurzelgrad über `EingabeWurzelGrad` eingeholt, danach der Radikand über `EingabeRadikand` (die Validierung des Radikanden benötigt den Grad).
-  - Dadurch werden ungültige Kombinationen (z. B. gerader Grad + negativer Radikand, bzw. Grad = 0) bereits vor dem Aufruf von `Rechner.WurzelZiehen` abgefangen.
+- ï¿½nderung in `Mathemenue` (Fall 6 ï¿½ Wurzelziehen):
+  - Die Eingabereihenfolge wurde angepasst: zuerst wird der Wurzelgrad ï¿½ber `EingabeWurzelGrad` eingeholt, danach der Radikand ï¿½ber `EingabeRadikand` (die Validierung des Radikanden benï¿½tigt den Grad).
+  - Dadurch werden ungï¿½ltige Kombinationen (z. B. gerader Grad + negativer Radikand, bzw. Grad = 0) bereits vor dem Aufruf von `Rechner.WurzelZiehen` abgefangen.
   - Historieneintrag und Konsolenausgabe verwenden nun die Reihenfolge `Radikand^(1/Grad)`.
 
-- Logging & Fehlerprotokollierung:
-  - Ein globaler Logger wurde ergänzt: `Logger.Default`.
-  - Alle relevanten Catch-Blöcke in `Program.cs`, `MatheMenue.cs`, `HistoryManager.cs` und `WissenschaftsMenue.cs` schreiben nun zusätzlich zur Konsolenausgabe die Ausnahmeinformationen in die Datei `%APPDATA%\\Konsolenrechner2\\log.txt`.
-  - Ziel: Unabhängig von der Konsole werden unerwartete Fehler zentral persistent protokolliert, damit sie später nachverfolgt werden können. Das Logging ist fehlertolerant: Fehler beim Schreiben ins Log dürfen das Programm nicht zum Absturz bringen.
+### UIHelper-Integration & Code-Refactoring:
+- **Zentralisierung**: Alle Ja/Nein-Abfragen verwenden konsistent `UIHelper`-Methoden
+- **Eliminierung von Duplikaten**: Entfernung redundanter `AskYesNo`-Implementierungen 
+- **Standardisierte Methoden**:
+  - `UIHelper.ConfirmStayInMenu()` â€” "MÃ¶chtest du im MathemenÃ¼ bleiben?"
+  - `UIHelper.ConfirmReturnToMain()` â€” "MÃ¶chtest du zum HauptmenÃ¼ zurÃ¼ckkehren?"
+  - `UIHelper.AskYesNo(prompt)` â€” Flexible Ja/Nein-Abfragen
+- **Vorteile**: Bessere Wartbarkeit, konsistente UX, zentrale Ã„nderungsmÃ¶glichkeiten
 
-Bekannte Randfälle und Hinweise
+### Logging & Fehlerprotokollierung:
+- **Globaler Logger**: `Logger.Default` fÃ¼r zentrale Protokollierung
+- **Umfassende Abdeckung**: Alle Catch-BlÃ¶cke in `Program.cs`, `MatheMenue.cs`, `HistoryManager.cs`, `WissenschaftsMenue.cs`
+- **Persistente Protokollierung**: `%APPDATA%\Konsolenrechner2\log.txt`
+- **Fehlertolerant**: Logging-Fehler bringen das Programm nicht zum Absturz
+- **Ziel**: Nachverfolgbare Fehlerdiagnose unabhÃ¤ngig von der Konsole
 
-- Menü-Text vs. Implementierung:
-  - Die Menüausgabe wurde an die Implementierung angepasst; Option 6 ist sichtbar und verwendet die neuen Validierungsfunktionen.
+## Bekannte RandfÃ¤lle und Hinweise
 
-- Fehlerfälle und Validierung:
-  - `Rechner.WurzelZiehen(double a, double b)` verwendet intern `Math.Pow(a, 1.0 / b)`. Die Eingabevalidierung in `EingabeHelper` reduziert die Wahrscheinlichkeit von `NaN`-Ergebnissen (z. B. bei geradem Grad und negativem Radikand).
-  - Bei Division durch 0 schreibt das Programm `undefined` in die Historie.
-  - I/O-Fehler beim Schreiben der Historie werden in die Konsole ausgegeben und zusätzlich mit `Logger.Default` protokolliert.
+### MenÃ¼-Konsistenz:
+- **VollstÃ¤ndige Implementierung**: Alle angezeigten MenÃ¼optionen sind implementiert
+- **Erweiterte Validierung**: Option 6 (Wurzelziehen) verwendet spezialisierte EingabeprÃ¼fung
+- **Modulare Struktur**: MenÃ¼s sind in separate Klassen aufgeteilt fÃ¼r bessere Wartbarkeit
 
-- Verhalten der Rückfragen:
-  - Die Methoden `ZurueckZumMenue()` und `ZumHauptmenue()` werten einzig die Eingabe `"j"` (nach .ToLower()) als Zustimmung. Jegliche andere Eingabe wird als "nein" interpretiert.
+### Fehlerbehandlung und Validierung:
+- **Wurzelziehen**: `Rechner.WurzelZiehen(double a, double b)` mit `Math.Pow(a, 1.0 / b)`
+- **Eingabevalidierung**: `EingabeHelper` verhindert `NaN`-Ergebnisse (geradere Grad + negativer Radikand)
+- **Division durch Null**: Schreibt `undefined` in die Historie mit entsprechender Meldung
+- **I/O-Fehler**: Konsolen- und Log-Ausgabe fÃ¼r Historie-Schreibfehler
+- **Exception-Handling**: Spezifische Behandlung fÃ¼r `IOException`, `UnauthorizedAccessException`
 
-Empfehlungen / mögliche Verbesserungen
+### UI-Verhalten:
+- **Konsistente RÃ¼ckfragen**: Alle `UIHelper`-Methoden werten nur `"j"` als Zustimmung
+- **Null-sichere Eingaben**: Verwendung von Null-Coalescing bei `Console.ReadLine()`
+- **Einheitliche Formatierung**: Standardisierte Ja/Nein-Suffixe "(j = ja / n = nein)"
 
-- Validierung erweitern: Weitere Prüfungen (z. B. ganzzahliger Wurzelgrad falls erforderlich) könnten ergänzt werden, falls gewisse Operationen nur mit Integer-Graden sinnvoll sind.
-- Menüführung: Rückfragen und Menütexte vereinheitlichen (z. B. konsistente Formulierungen für Ja/Nein-Abfragen).
-- Fehlerbehandlung: Historie-Schreiboperationen und Log-Schreiboperationen können IO-Fehler werfen; erwägen, dem Benutzer mehr Kontext oder Wiederholungsoptionen zu geben.
-- Log-Level: Einfache Level wie `INFO`/`WARN`/`ERROR` könnten als Präfix in `Logger.Add` ergänzt werden, um die Auswertung der Logdatei zu erleichtern.
-- Tests: Unit-Tests für `Rechner` und Integrationstests für `HistoryManager`-Dateizugriff sind empfehlenswert.
+## Empfehlungen / mÃ¶gliche Verbesserungen
 
-Beispielausgabe
+### Bereits implementierte Verbesserungen:
+- âœ… **UI-Konsistenz**: `UIHelper` eliminiert redundante Ja/Nein-Abfragen
+- âœ… **Modulare Architektur**: Trennung in `MatheMenue`, `WissenschaftsMenue`, `Program`
+- âœ… **Umfassende Fehlerbehandlung**: Exception-spezifische Behandlung mit Logging
+- âœ… **Eingabevalidierung**: Spezialisierte Methoden fÃ¼r komplexe Operationen (Wurzeln)
 
-Willkommen beim Konsolenrechner 2.0
-Hauptmenü:
-1 - Mathematische Operationen
-2 - Programm beenden
+### Potenzielle Erweiterungen:
+- **Erweiterte Validierung**: Ganzzahlige Wurzelgrade fÃ¼r spezielle Operationen
+- **Log-Level**: `INFO`/`WARN`/`ERROR`-PrÃ¤fixe in `Logger.Add` fÃ¼r bessere Auswertung
+- **Wiederholungsoptionen**: Retry-Mechanismen bei I/O-Fehlern fÃ¼r Historie/Logs  
+- **Konfiguration**: Anpassbare Dateipfade fÃ¼r Historie und Logs
+- **Tests**: Unit-Tests fÃ¼r `Rechner`, Integrationstests fÃ¼r `HistoryManager`
+- **Internationalisierung**: UnterstÃ¼tzung fÃ¼r mehrere Sprachen
 
-Mathemenü — bitte wähle eine Option:
+## Beispielausgabe
+
+```
+HauptmenÃ¼ â€” bitte wÃ¤hle eine Option:
+(1) Mathematische Operationen (grundlegende und erweiterte Funktionen)
+(2) Rechenhistorie anzeigen
+(3) Rechenhistorie lÃ¶schen
+(4) Beenden
+
+MathemenÃ¼ â€” bitte wÃ¤hle eine Option:
 (1) Addieren (a + b)
 (2) Subtrahieren (a - b)
 (3) Multiplizieren (a * b)
@@ -100,10 +145,24 @@ Mathemenü — bitte wähle eine Option:
 (6) Wurzelziehen (b-te Wurzel von a)
 (7) Wissenschaftliche Funktionen
 (8) Rechenhistorie anzeigen
-(9) Rechenhistorie löschen
-(10) Zurück zum Hauptmenü
+(9) Rechenhistorie lÃ¶schen
+(10) ZurÃ¼ck zum HauptmenÃ¼
+```
 
-Lizenz / Hinweise
+## Technische Hinweise
 
-- Kommentare und Texte sind in deutscher Sprache gehalten, wie im Projekt üblich.
-- Diese Dokumentation fasst den Code in `Program.cs` zusammen und soll als Lesedokument dienen; sie verändert keinen Programmcode.
+- **Sprache**: Kommentare und Texte sind in deutscher Sprache gehalten
+- **Architektur**: Modulare Trennung zwischen UI, GeschÃ¤ftslogik und Datenmanagement
+- **KompatibilitÃ¤t**: .NET 8.0, plattformÃ¼bergreifend
+- **Dokumentationszweck**: Diese Datei dokumentiert die aktuelle Implementierung von `Program.cs` und verwandten Klassen
+
+## Dateistruktur
+
+- `Program.cs` â€” HauptmenÃ¼ und Anwendungseingang
+- `MatheMenue.cs` â€” Mathematische Operationen  
+- `WissenschaftsMenue.cs` â€” Erweiterte wissenschaftliche Funktionen
+- `UIHelper.cs` â€” Zentrale UI-Interaktionen
+- `EingabeHelper.cs` â€” Eingabevalidierung
+- `Rechner.cs` â€” Berechnungslogik
+- `HistoryManager.cs` â€” Persistente Rechenhistorie
+- `Logger.cs` â€” Fehlerprotokollierung
