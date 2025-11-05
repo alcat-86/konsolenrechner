@@ -69,19 +69,38 @@ namespace Konsolenrechner2
             return Math.Pow(a, b);
         }
 
+        /// <summary>
+        /// Zieht die b-te Wurzel aus a (a^(1/b)).
+        /// </summary>
+        /// <param name="a">Wert, aus dem die Wurzel gezogen wird.</param>
+        /// <param name="b">Wurzelgrad (z. B. 2 => Quadratwurzel). Darf nicht 0 sein.</param>
+        /// <returns>
+        /// Ergebnis der Wurzelberechnung als <see cref="double"/>.
+        /// Gibt <see cref="double.NaN"/> zurück und schreibt eine Fehlermeldung in die Konsole,
+        /// wenn <paramref name="b"/> == 0 oder bei geraden Wurzeln von negativen Zahlen.
+        /// </returns>
+        /// <remarks>
+        /// Bei negativen Basiswerten und geradem Wurzelgrad wird NaN zurückgegeben,
+        /// da die reelle gerade Wurzel einer negativen Zahl nicht definiert ist.
+        /// Die Berechnung verwendet <see cref="Math.Pow(double,double)"/> mit Exponent 1.0 / b.
+        /// Hinweis: Der Paritätscheck (<c>b % 2 == 0</c>) macht nur bei ganzzahligen Wurzelgraden
+        /// Sinn; bei nicht-ganzzahligen Graden wird trotzdem die Berechnung durchgeführt.
+        /// </remarks>
         public static double WurzelZiehen(double a, double b)
         {
-             if (b == 0)
-    {
-        Console.WriteLine("Fehler: Wurzelgrad darf nicht 0 sein!");
-        return double.NaN;
-    }
-    if (a < 0 && b % 2 == 0)
-    {
-        Console.WriteLine("Fehler: Gerade Wurzel von negativen Zahlen nicht erlaubt!");
-        return double.NaN;
-    }
-            return Math.Pow(a, 1 / b);
+            if (b == 0)
+            {
+                Console.WriteLine("Fehler: Wurzelgrad darf nicht 0 sein!");
+                return double.NaN;
+            }
+
+            if (a < 0 && b % 2 == 0)
+            {
+                Console.WriteLine("Fehler: Gerade Wurzel von negativen Zahlen nicht erlaubt!");
+                return double.NaN;
+            }
+
+            return Math.Pow(a, 1.0 / b);
         }
 
 

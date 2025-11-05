@@ -2,38 +2,63 @@
 
 Kurz und konkret — was ein AI-Coding-Agent hier wissen muss, um sofort produktiv zu sein.
 
-- Projekttyp: einfache .NET Console App (Target: net8.0). Hauptprojekt-Datei: `Konsolenrechner 2.0.csproj`.
-- Build / Run:
-  - `dotnet build "Konsolenrechner 2.0.csproj"`
-  - `dotnet run --project "Konsolenrechner 2.0.csproj"` (im Repo-Root oder Projektordner)
-  - kompiliertes Programm findet man unter `bin/Debug/net8.0/`
+## Inhaltsverzeichnis
+- [Projektübersicht](#projekt%C3%BCbersicht)
+- [Build & Run](#build--run)
+- [Architektur (Big picture)](#architektur-big-picture)
+- [Konventionen & Patterns](#konventionen--patterns)
+- [Bekannte Auffälligkeiten](#bekannte-auff%C3%A4lligkeiten)
+- [Vorschläge für sichere Änderungen / PR-Ideen](#vorschl%C3%A4ge-f%C3%BCr-sichere-%C3%A4nderungen--pr-ideen)
+- [Schnellreferenzen (wichtige Dateien)](#schnellreferenzen-wichtige-dateien)
 
-- Architektur (Big picture):
-  - UI / Menü: `Program.cs` — einfache Console-Interaktion, liest Auswahl, fragt Werte ab.
-  - Validierung / Eingabe: `EingabeHelper.cs` — zentrale, wiederverwendbare Konsolen-Eingabelogik (EingabeInt, EingabeDouble).
-  - Geschäftslogik / Berechnungen: `Rechner.cs` — statische Methoden (Addiere, Subrahiere, Multipliziere, Dividiere, Potenzieren, WurzelZiehen).
+---
 
-- Projekt-spezifische Konventionen / Patterns:
-  - Methoden- und Kommentartexte sind auf Deutsch. Verwende deutsche Prompt-Texte beim Editieren.
-  - Trennung UI vs. Logik: Änderungen an Rechenlogik gehören in `Rechner.cs`; Änderungen an Ein-/Ausgabe in `Program.cs` bzw. `EingabeHelper.cs`.
-  - Statische Hilfsklassen: `Rechner` und `EingabeHelper` sind statisch — folge diesem Muster für neue Hilfsfunktionen.
+## Projektübersicht
+- Projekttyp: einfache .NET Console App
+- Target framework: `net8.0`
+- Hauptprojekt-Datei: `Konsolenrechner 2.0.csproj`
 
-- Wichtige, entdeckte Auffälligkeiten & Hinweise für Änderungen:
-  - Menübeschriftung in `Program.cs` listet Optionen 1–5, aber es gibt einen `case "6"` (Wurzelziehen). Beim Anpassen des Menüs auf Konsistenz achten.
-  - Methodennamen enthalten Tippfehler (z. B. `Subrahiere` statt `Subtrahiere`) — ändern nur, wenn Referenzen im ganzen Projekt angepasst werden.
-  - `WurzelZiehen(double a, double b)` verwendet `Math.Pow(a, 1 / b)` — prüfen auf gewünschtes Verhalten (1/b ist korrekt bei double; bei int-Operationen auf Rundung achten).
+## Build & Run
+- Build: `dotnet build "Konsolenrechner 2.0.csproj"`
+- Run: `dotnet run --project "Konsolenrechner 2.0.csproj"`
+- Ausgabe (Build-Artefakte): `bin/Debug/net8.0/`
 
-- Tests & CI: Keine Tests vorhanden. Änderungen sollten lokal mit `dotnet run` geprüft werden.
+Hinweis: Lokale Änderungen sollten vor einem PR mindestens mit `dotnet run` geprüft werden, um offensichtliche Laufzeitfehler zu vermeiden.
 
-- Vorschläge für AI-Pull-Requests (konkrete, sichere Änderungen):
-  - Dokumentationsupdate: Ergänze das Menü in `Program.cs` (zeige Option 6) oder entferne `case "6"`.
-  - Kleiner Refactor: Kapsle wiederkehrende Menü-Abfragen in Hilfsmethoden (keine Verhaltensänderung).
-  - Unit-Tests: Erstelle xUnit-Tests für `Rechner`-Methoden in einem neuen Test-Projekt (falls erwünscht vom Maintainer).
+## Architektur (Big picture)
+- UI / Menü: `Program.cs` — Konsoleninteraktion, Menüführung und Texte
+- Eingabe-Validierung: `EingabeHelper.cs` — zentrale Eingabefunktionen (`EingabeInt`, `EingabeDouble`)
+- Geschäftslogik / Berechnungen: `Rechner.cs` — statische Rechenmethoden (z. B. `Addiere`, `Subtrahiere`, `Multipliziere`, `Dividiere`, `Potenzieren`, `WurzelZiehen`)
 
-- Quick references (Dateien):
-  - `Program.cs` — Menü & Ablauf
-  - `EingabeHelper.cs` — Input-Validation (EingabeInt, EingabeDouble)
-  - `Rechner.cs` — Rechenfunktionen
-  - `Konsolenrechner 2.0.csproj` — Projektdatei / Target framework
+Ziel: Trennung von Ein-/Ausgabe (UI) und Berechnungslogik beibehalten.
 
-Wenn etwas unklar ist oder ich einen bestimmten Bereich (z. B. Tests oder Umbenennung von Methoden) anpassen soll, sage kurz welche Priorität das hat.
+## Konventionen & Patterns
+- Sprache: Deutsch — alle Konsolentexte und Kommentare möglichst auf Deutsch belassen.
+- Statische Hilfsklassen: `Rechner` und `EingabeHelper` sind statisch; neue Hilfsfunktionen sollten diesem Muster folgen sofern sinnvoll.
+- Änderungen an Rechenlogik → in `Rechner.cs`. Änderungen an Ein-/Ausgabe → in `Program.cs` oder `EingabeHelper.cs`.
+
+## Bekannte Auffälligkeiten
+- Menü in `Program.cs` zeigt aktuell nur Optionen 1–5 in der Liste, jedoch existiert `case "6"` (Wurzelziehen). Empfehlung: Menütext anpassen oder `case "6"` entfernen/überprüfen.
+- Methodennamen enthalten gelegentlich Tippfehler (z. B. `Subrahiere` statt `Subtrahiere`). Solche Umbenennungen sollten projektweit koordiniert werden (API-Breaking).
+- `WurzelZiehen(double a, double b)` verwendet intern `Math.Pow(a, 1.0 / b)`. Achtung: Bei `b == 0` Division durch Null; bei negativen `a` und geraden `b` entsteht `NaN`. Validierung kann in `EingabeHelper` oder `Rechner` ergänzt werden.
+
+## Vorschläge für sichere Änderungen / PR-Ideen
+- Dokumentation: Menü und Methoden besser dokumentieren (XML-Kommentare für öffentliche/zentralen Methoden).
+- Menükonsistenz: Menüeinträge in `Program.cs` an die implementierten `case`-Blöcke anpassen.
+- Kleine Refactorings: Wiederkehrende Muster (z. B. Abfrage "Zurück zum Menü? (j/n)") in Hilfsmethoden auslagern.
+- Tests: Ein neues xUnit-Testprojekt für die `Rechner`-Methoden (nicht-invasiv, rein logische Tests).
+
+## Quick references (wichtige Dateien)
+- `Program.cs` — Menü & Ablauf
+- `EingabeHelper.cs` — Eingabevalidation (EingabeInt, EingabeDouble)
+- `Rechner.cs` — Rechenfunktionen
+- `Konsolenrechner 2.0.csproj` — Projektdatei / Target framework
+
+---
+
+Wenn du möchtest, kann ich:
+- das Menü in `Program.cs` sofort anpassen (Option 6 sichtbar machen),
+- XML-Dokumentation für weitere Methoden ergänzen (z. B. `Mathemenue`, `ZurueckZumMenue`),
+- ein kleines Testprojekt mit Unit-Tests für `Rechner` anlegen.
+
+Sag kurz, welche dieser Aufgaben Priorität hat.
