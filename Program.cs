@@ -55,46 +55,72 @@ namespace Konsolenrechner2
         {
             var matheMenu = new MatheMenue(historyManager);
 
-            while (true)
+            try
             {
-                Console.WriteLine("\nHauptmenü — bitte wähle eine Option:");
-                Console.WriteLine("(1) Mathematische Operationen (grundlegende und erweiterte Funktionen)");
-                Console.WriteLine("(2) Rechenhistorie anzeigen");
-                Console.WriteLine("(3) Rechenhistorie löschen");
-                Console.WriteLine("(4) Beenden");
-                Console.Write("Auswahl: ");
-
-                var choice = (Console.ReadLine() ?? string.Empty).Trim();
-
-                if (choice == "1")
+                while (true)
                 {
-                    bool weiter = matheMenu.Start();
-                    if (!weiter) break;
-                }
-                else if (choice == "2")
-                {
-                    historyManager.Anzeigen();
-                }
-                else if (choice == "3")
-                {
-                    if (AskYesNo("Bist du sicher, dass du die Rechenhistorie löschen möchtest?"))
+                    try
                     {
-                        historyManager.Loeschen();
-                        Console.WriteLine("Rechenhistorie gelöscht.");
+                        Console.WriteLine("\nHauptmenü — bitte wähle eine Option:");
+                        Console.WriteLine("(1) Mathematische Operationen (grundlegende und erweiterte Funktionen)");
+                        Console.WriteLine("(2) Rechenhistorie anzeigen");
+                        Console.WriteLine("(3) Rechenhistorie löschen");
+                        Console.WriteLine("(4) Beenden");
+                        Console.Write("Auswahl: ");
+
+                        var choice = (Console.ReadLine() ?? string.Empty).Trim();
+
+                        if (choice == "1")
+                        {
+                            bool weiter = matheMenu.Start();
+                            if (!weiter) break;
+                        }
+                        else if (choice == "2")
+                        {
+                            // Anzeigen intern behandelt mögliche Fehler
+                            historyManager.Anzeigen();
+                        }
+                        else if (choice == "3")
+                        {
+                            if (AskYesNo("Bist du sicher, dass du die Rechenhistorie löschen möchtest?"))
+                            {
+                                historyManager.Loeschen();
+                                Console.WriteLine("Rechenhistorie gelöscht.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Löschen abgebrochen.");
+                            }
+                        }
+                        else if (choice == "4")
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            Console.WriteLine("Ungültige Auswahl. Bitte 1–4 wählen.");
+                        }
                     }
-                    else
+                    catch (IOException ioEx)
                     {
-                        Console.WriteLine("Löschen abgebrochen.");
+                        // z. B. Probleme beim Lesen/Schreiben von Dateien
+                        Console.WriteLine($"E/A Fehler: {ioEx.Message}");
+                    }
+                    catch (UnauthorizedAccessException uaEx)
+                    {
+                        Console.WriteLine($"Zugriffsfehler: {uaEx.Message}");
+                    }
+                    catch (Exception ex)
+                    {
+                        // Unerwartete Ausnahme: loggen und Menü erneut zeigen
+                        Console.WriteLine($"Unerwarteter Fehler im Hauptmenü: {ex.Message}");
                     }
                 }
-                else if (choice == "4")
-                {
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Ungültige Auswahl. Bitte 1–4 wählen.");
-                }
+            }
+            catch (Exception fatal)
+            {
+                // Globaler Fallback: falls etwas wirklich schiefgeht, eine Meldung und Beenden
+                Console.WriteLine($"Schwerwiegender Fehler: {fatal.Message}");
             }
         }
     }

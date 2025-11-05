@@ -53,122 +53,135 @@ namespace Konsolenrechner_2._0
                 Console.Write("Auswahl: ");
                 string auswahl = (Console.ReadLine() ?? string.Empty).Trim().ToLower();
 
-                switch (auswahl)
+                try
                 {
-                    case "1":
-                        Console.WriteLine("Bitte erste Zahl eingeben:");
-                        int wert1 = EingabeHelper.EingabeInt("erste Zahl: ");
+                    switch (auswahl)
+                    {
+                        case "1":
+                            Console.WriteLine("Bitte erste Zahl eingeben:");
+                            int wert1 = EingabeHelper.EingabeInt("erste Zahl: ");
 
-                        Console.WriteLine("Bitte zweite Zahl eingeben:");
-                        int wert2 = EingabeHelper.EingabeInt("zweite Zahl: ");
+                            Console.WriteLine("Bitte zweite Zahl eingeben:");
+                            int wert2 = EingabeHelper.EingabeInt("zweite Zahl: ");
 
-                        int summe = Rechner.Addiere(wert1, wert2);
+                            int summe = Rechner.Addiere(wert1, wert2);
 
-                        Console.WriteLine($"Ergebnis: {wert1} + {wert2} = {summe}");
-                        historyManager.Add($"{wert1} + {wert2} = {summe}");
+                            Console.WriteLine($"Ergebnis: {wert1} + {wert2} = {summe}");
+                            historyManager.Add($"{wert1} + {wert2} = {summe}");
 
-                        break;
+                            break;
 
-                    case "2":
-                        Console.WriteLine("Bitte erste Zahl eingeben:");
-                        int wert3 = EingabeHelper.EingabeInt("erste Zahl: ");
-                        Console.WriteLine("Bitte zweite Zahl eingeben:");
-                        int wert4 = EingabeHelper.EngabeInt("zweite Zahl: ");
+                        case "2":
+                            Console.WriteLine("Bitte erste Zahl eingeben:");
+                            int wert3 = EingabeHelper.EingabeInt("erste Zahl: ");
+                            Console.WriteLine("Bitte zweite Zahl eingeben:");
+                            int wert4 = EingabeHelper.EingabeInt("zweite Zahl: ");
 
-                        int summe2 = Rechner.Subtrahiere(wert3, wert4);
-                        Console.WriteLine($"Ergebnis: {wert3} - {wert4} = {summe2}");
-                        historyManager.Add($"{wert3} - {wert4} = {summe2}");
+                            int summe2 = Rechner.Subtrahiere(wert3, wert4);
+                            Console.WriteLine($"Ergebnis: {wert3} - {wert4} = {summe2}");
+                            historyManager.Add($"{wert3} - {wert4} = {summe2}");
 
-                        break;
+                            break;
 
-                    case "3":
-                        Console.WriteLine("Bitte erste Zahl eingeben:");
-                        int wert5 = EingabeHelper.EingabeInt("erste Zahl: ");
-                        Console.WriteLine("Bitte zweite Zahl eingeben:");
-                        int wert6 = EingabeHelper.EingabeInt("zweite Zahl: ");
+                        case "3":
+                            Console.WriteLine("Bitte erste Zahl eingeben:");
+                            int wert5 = EingabeHelper.EingabeInt("erste Zahl: ");
+                            Console.WriteLine("Bitte zweite Zahl eingeben:");
+                            int wert6 = EingabeHelper.EingabeInt("zweite Zahl: ");
 
-                        int summe3 = Rechner.Multipliziere(wert5, wert6);
-                        Console.WriteLine($"Ergebnis: {wert5} * {wert6} = {summe3}");
-                        historyManager.Add($"{wert5} * {wert6} = {summe3}");
+                            int summe3 = Rechner.Multipliziere(wert5, wert6);
+                            Console.WriteLine($"Ergebnis: {wert5} * {wert6} = {summe3}");
+                            historyManager.Add($"{wert5} * {wert6} = {summe3}");
 
-                        break;
+                            break;
 
-                    case "4":
-                        Console.WriteLine("Bitte Dividend eingeben:");
-                        double wert7 = EingabeHelper.EingabeDouble("Dividend: ");
-                        Console.WriteLine("Bitte Divisor eingeben:");
-                        double wert8 = EingabeHelper.EingabeDouble("Divisor: ");
+                        case "4":
+                            Console.WriteLine("Bitte Dividend eingeben:");
+                            double wert7 = EingabeHelper.EingabeDouble("Dividend: ");
+                            Console.WriteLine("Bitte Divisor eingeben:");
+                            double wert8 = EingabeHelper.EingabeDouble("Divisor: ");
 
-                        if (wert8 == 0)
-                        {
-                            Console.WriteLine("Fehler: Division durch Null ist nicht erlaubt.");
-                            historyManager.Add($"{wert7} / {wert8} = undefined");
-                        }
-                        else
-                        {
-                            double summe4 = Rechner.Dividiere(wert7, wert8);
-                            Console.WriteLine($"Ergebnis: {wert7} / {wert8} = {summe4}");
-                            historyManager.Add($"{wert7} / {wert8} = {summe4}");
-                        }
+                            if (wert8 == 0)
+                            {
+                                Console.WriteLine("Fehler: Division durch Null ist nicht erlaubt.");
+                                historyManager.Add($"{wert7} / {wert8} = undefined");
+                            }
+                            else
+                            {
+                                double summe4 = Rechner.Dividiere(wert7, wert8);
+                                Console.WriteLine($"Ergebnis: {wert7} / {wert8} = {summe4}");
+                                historyManager.Add($"{wert7} / {wert8} = {summe4}");
+                            }
 
-                        break;
+                            break;
 
-                    case "5":
-                        Console.WriteLine("Bitte Basis (ganze Zahl) eingeben:");
-                        int wert9 = EingabeHelper.EingabeInt("Basis: ");
-                        Console.WriteLine("Bitte Exponent (ganze Zahl) eingeben:");
-                        int wert10 = EingabeHelper.EingabeInt("Exponent: ");
+                        case "5":
+                            Console.WriteLine("Bitte Basis (ganze Zahl) eingeben:");
+                            int wert9 = EingabeHelper.EingabeInt("Basis: ");
+                            Console.WriteLine("Bitte Exponent (ganze Zahl) eingeben:");
+                            int wert10 = EingabeHelper.EingabeInt("Exponent: ");
 
-                        double summe5 = Rechner.Potenzieren(wert9, wert10);
-                        Console.WriteLine($"Ergebnis: {wert9} ^ {wert10} = {summe5}");
-                        historyManager.Add($"{wert9} ^ {wert10} = {summe5}");
+                            double summe5 = Rechner.Potenzieren(wert9, wert10);
+                            Console.WriteLine($"Ergebnis: {wert9} ^ {wert10} = {summe5}");
+                            historyManager.Add($"{wert9} ^ {wert10} = {summe5}");
 
-                        break;
+                            break;
 
-                    case "6":
-                        // Verwende die Validierungsfunktionen aus EingabeHelper: zuerst Grad, dann Radikand
-                        Console.WriteLine("Bitte Wurzelgrad eingeben (z. B. 2 für Quadratwurzel):");
-                        double grad = EingabeHelper.EingabeWurzelGrad("Wurzelgrad: ");
+                        case "6":
+                            // Verwende die Validierungsfunktionen aus EingabeHelper: zuerst Grad, dann Radikand
+                            Console.WriteLine("Bitte Wurzelgrad eingeben (z. B. 2 für Quadratwurzel):");
+                            double grad = EingabeHelper.EingabeWurzelGrad("Wurzelgrad: ");
 
-                        Console.WriteLine("Bitte Radikand eingeben (Zahl, aus der die Wurzel gezogen wird):");
-                        double radikand = EingabeHelper.EingabeRadikand("Radikand: ", grad);
+                            Console.WriteLine("Bitte Radikand eingeben (Zahl, aus der die Wurzel gezogen wird):");
+                            double radikand = EingabeHelper.EingabeRadikand("Radikand: ", grad);
 
-                        double summe6 = Rechner.WurzelZiehen(radikand, grad);
-                        Console.WriteLine($"Ergebnis: {radikand}^(1/{grad}) = {summe6}");
-                        historyManager.Add($"{radikand}^(1/{grad}) = {summe6}");
+                            double summe6 = Rechner.WurzelZiehen(radikand, grad);
+                            Console.WriteLine($"Ergebnis: {radikand}^(1/{grad}) = {summe6}");
+                            historyManager.Add($"{radikand}^(1/{grad}) = {summe6}");
 
-                        break;
+                            break;
 
-                    case "7":
-                        // Wissenschaftliches Untermenü. Rückgabewert steuert, ob Anwendung weiterläuft.
-                        var wissMenu = new WissenschaftsMenue(historyManager);
-                        bool wissResult = wissMenu.Start();
-                        if (!wissResult)
-                            return false; // Benutzer wünscht Programmende
-                        // wenn wissResult == true, einfach Menü neu anzeigen
-                        break;
+                        case "7":
+                            // Wissenschaftliches Untermenü. Rückgabewert steuert, ob Anwendung weiterläuft.
+                            var wissMenu = new WissenschaftsMenue(historyManager);
+                            bool wissResult = wissMenu.Start();
+                            if (!wissResult)
+                                return false; // Benutzer wünscht Programmende
+                            // wenn wissResult == true, einfach Menü neu anzeigen
+                            break;
 
-                    case "8":
-                        // Rechenhistorie anzeigen
-                        historyManager.Anzeigen();
-                        break;
+                        case "8":
+                            // Rechenhistorie anzeigen
+                            historyManager.Anzeigen();
+                            break;
 
-                    case "9":
-                        // Rechenhistorie löschen
-                        historyManager.Loeschen();
-                        Console.WriteLine("Rechenhistorie gelöscht.");
-                        break;
+                        case "9":
+                            // Rechenhistorie löschen
+                            historyManager.Loeschen();
+                            Console.WriteLine("Rechenhistorie gelöscht.");
+                            break;
 
-                    case "10":
-                        // Zurück ins Hauptmenü
-                        if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
-                            return true; // zurück zum Hauptmenü
-                        else
-                            return false; // Programm beenden
+                        case "10":
+                            // Zurück ins Hauptmenü
+                            if (Program.AskYesNo("Möchtest du zum Hauptmenü zurückkehren?"))
+                                return true; // zurück zum Hauptmenü
+                            else
+                                return false; // Programm beenden
 
-                    default:
-                        Console.WriteLine("Ungültige Eingabe!");
-                        break;
+                        default:
+                            Console.WriteLine("Ungültige Eingabe!");
+                            break;
+                    }
+                }
+                catch (ArgumentException aex)
+                {
+                    // Bekannte Fehlerarten (z. B. ungültige Argumente für Rechner.Fakultaet)
+                    Console.WriteLine($"Fehler bei der Verarbeitung: {aex.Message}");
+                }
+                catch (Exception ex)
+                {
+                    // Unerwartete Fehler: loggen und Menü fortsetzen
+                    Console.WriteLine($"Unerwarteter Fehler: {ex.Message}");
                 }
 
                 // Einheitliche Rückfrage nach jeder Operation (außer wenn der Benutzer direkt ins Hauptmenü wollte)
