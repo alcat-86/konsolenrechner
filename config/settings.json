@@ -1,33 +1,74 @@
 {
   "display": {
     "fontSize": 16,
-    "consoleTitle": "Konsolenrechner2"
+    "consoleTitle": "Konsolenrechner 3.1",
+    "showLineNumbers": true,
+    "animateMenu": false,
+    "clearScreenBetweenMenus": true
   },
   "themes": [
     {
       "name": "dark",
-      "backgroundColor": "black",
-      "textColor": "grey"
+      "foreground": "White",
+      "background": "Black",
+      "accent": "Cyan",
+      "warning": "Yellow",
+      "error": "Red",
+      "success": "Green"
     },
     {
       "name": "light",
-      "backgroundColor": "white",
-      "textColor": "black"
+      "foreground": "Black",
+      "background": "White", 
+      "accent": "Blue",
+      "warning": "DarkYellow",
+      "error": "DarkRed",
+      "success": "DarkGreen"
     },
     {
       "name": "hacker",
-      "backgroundColor": "black",
-      "textColor": "green"
+      "foreground": "Green",
+      "background": "Black",
+      "accent": "DarkGreen",
+      "warning": "Yellow", 
+      "error": "Red",
+      "success": "Cyan"
+    },
+    {
+      "name": "professional",
+      "foreground": "DarkBlue",
+      "background": "Gray",
+      "accent": "Blue",
+      "warning": "DarkYellow",
+      "error": "DarkRed", 
+      "success": "DarkGreen"
     }
   ],
-  "selectedTheme": "light",
+  "selectedTheme": "hacker",
+  "math": {
+    "decimalPlaces": 2,
+    "useScientificNotation": false,
+    "numberFormat": "de-DE",
+    "showSteps": false,
+    "validateInput": true
+  },
   "user": {
     "language": "de",
-    "rememberLastLanguage": true
+    "username": "User",
+    "rememberLastLanguage": true,
+    "lastLogin": "2024-11-07T00:00:00"
   },
   "history": {
     "maxEntries": 100,
-    "autoSave": true
+    "autoSave": true,
+    "showTimestamps": true,
+    "exportFormat": "json"
   },
-  "version": "3.0.0"
+  "advanced": {
+    "enableLogging": true,
+    "logLevel": "INFO", 
+    "autoBackup": true,
+    "pluginsEnabled": false
+  },
+  "version": "3.1.0"
 }

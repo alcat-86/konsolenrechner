@@ -1,9 +1,9 @@
 // ============================================================================
-// Konsolenrechner 2.0 - Settings Management System
+// Konsolenrechner 3.1 - Enhanced Settings Management System
 // ============================================================================
 // Copyright © 2025 jirikii. Alle Rechte vorbehalten.
 // 
-// V3.0 Feature: JSON-basierte Einstellungsverwaltung mit Theme-Support
+// V3.1 Feature: Enhanced JSON Settings mit Math Settings, Advanced Themes
 // ============================================================================
 
 using System;
@@ -15,31 +15,34 @@ using System.Text.Json.Serialization;
 namespace Konsolenrechner2
 {
     /// <summary>
-    /// Zentrale Verwaltungsklasse für alle Anwendungseinstellungen.
+    /// V3.1 Enhanced Settings Management System mit erweiterten Konfigurationsmöglichkeiten.
     /// </summary>
     /// <remarks>
     /// <para><strong>Copyright © 2025 jirikii. Alle Rechte vorbehalten.</strong></para>
     /// 
-    /// Diese Klasse verwaltet das komplette Settings-System des Konsolenrechners 2.0
+    /// Diese Klasse verwaltet das komplette V3.1 Settings-System des Konsolenrechners 3.1
     /// und ermöglicht persistente Speicherung von Benutzereinstellungen in JSON-Format.
     /// 
-    /// **Hauptfunktionen:**
-    /// - JSON-basierte Einstellungen laden und speichern
-    /// - Theme-Management (Dark, Light, Hacker)
-    /// - Display-Konfiguration (Schriftgröße, Titel)
-    /// - Benutzer-Präferenzen (Sprache, Historie)
-    /// - Automatische Backup- und Validierungsfunktionen
+    /// **V3.1 Neue Features:**
+    /// - Math Settings: Dezimalstellen, Zahlenformat, Validierung
+    /// - Enhanced Themes: 4 Themes mit erweiterten Farboptionen  
+    /// - Advanced Display: Animationen, Zeilennummern, Screen-Clearing
+    /// - Export Options: JSON/CSV Export für Historie
+    /// - Plugin System: Grundlage für V3.2 Plugin Architecture
     /// 
     /// **Unterstützte Einstellungen:**
-    /// - Themes: Mehrere vordefinierte Farbthemes
-    /// - Display: Schriftgröße und Konsolen-Titel
-    /// - User: Sprache und Spracheinstellungen
-    /// - History: Maximale Einträge und Auto-Save
+    /// - Themes: Dark, Light, Hacker, Professional mit 6 Farbkategorien
+    /// - Math: Präzision, Format, Schritte anzeigen, Input-Validierung
+    /// - Display: Font, Animationen, UI-Verhalten, Console-Titel
+    /// - User: Sprache, Username, Login-Tracking
+    /// - History: Speicherung, Timestamps, Export-Formate
+    /// - Advanced: Logging, Backup, Plugin-Support
     /// 
-    /// **Verwendung:**
+    /// **V3.1 Verwendung:**
     /// ```csharp
     /// var settings = SettingsManager.Load();
-    /// settings.ChangeTheme("dark");
+    /// settings.Math.DecimalPlaces = 4;
+    /// settings.ChangeTheme("professional");
     /// settings.Save();
     /// ```
     /// </remarks>
