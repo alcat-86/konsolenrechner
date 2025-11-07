@@ -1,0 +1,20 @@
+{
+  "Hauptmenue": {
+    "Titel": "Main Menu — please select an option:",
+    "Optionen": {
+      "1": "Mathematical Operations",
+      "2": "Show Calculation History",
+      "3": "Delete Calculation History", 
+      "4": "Change Language",
+      "5": "Exit"
+    },
+    "AuswahlPrompt": "Selection: "
+  },
+  "Nachrichten": {
+    "KeineHistorie": "No calculation history available.",
+    "HistorieGelöscht": "Calculation history deleted.",
+    "BestaetigungLoeschen": "Are you sure you want to delete the calculation history?",
+    "UngueltigeAuswahl": "Invalid selection. Please try again.",
+    "SpracheGesetzt": "Language set to {0}."
+  }
+}

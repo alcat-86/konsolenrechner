@@ -1,0 +1,20 @@
+{
+  "Hauptmenue": {
+    "Titel": "Menu Principal — veuillez sélectionner une option:",
+    "Optionen": {
+      "1": "Opérations Mathématiques",
+      "2": "Afficher l'Historique des Calculs",
+      "3": "Supprimer l'Historique des Calculs",
+      "4": "Changer de Langue",
+      "5": "Quitter"
+    },
+    "AuswahlPrompt": "Sélection: "
+  },
+  "Nachrichten": {
+    "KeineHistorie": "Aucun historique de calcul disponible.",
+    "HistorieGelöscht": "Historique des calculs supprimé.",
+    "BestaetigungLoeschen": "Êtes-vous sûr de vouloir supprimer l'historique des calculs?",
+    "UngueltigeAuswahl": "Sélection invalide. Veuillez réessayer.",
+    "SpracheGesetzt": "Langue définie sur {0}."
+  }
+}

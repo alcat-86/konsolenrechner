@@ -1,4 +1,10 @@
-﻿using System;
+﻿// ============================================================================
+// Konsolenrechner 2.0 - Mathematical Operations Core
+// ============================================================================
+// Copyright © 2025 jirikii. Alle Rechte vorbehalten.
+// ============================================================================
+
+using System;
 
 namespace Konsolenrechner2
 {

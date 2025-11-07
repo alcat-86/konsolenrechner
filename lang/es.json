@@ -1,0 +1,20 @@
+{
+  "Hauptmenue": {
+    "Titel": "Menú Principal — por favor selecciona una opción:",
+    "Optionen": {
+      "1": "Operaciones Matemáticas",
+      "2": "Mostrar Historial de Cálculo",
+      "3": "Eliminar Historial de Cálculo",
+      "4": "Cambiar Idioma",
+      "5": "Salir"
+    },
+    "AuswahlPrompt": "Selección: "
+  },
+  "Nachrichten": {
+    "KeineHistorie": "No hay historial de cálculo disponible.",
+    "HistorieGelöscht": "Historial de cálculo eliminado.",
+    "BestaetigungLoeschen": "¿Estás seguro de que deseas eliminar el historial de cálculo?",
+    "UngueltigeAuswahl": "Selección inválida. Por favor, inténtalo de nuevo.",
+    "SpracheGesetzt": "Idioma establecido en {0}."
+  }
+}

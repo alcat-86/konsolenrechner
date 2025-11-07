@@ -1,0 +1,20 @@
+{
+  "Hauptmenue": {
+    "Titel": "主菜单 — 请选择一个选项:",
+    "Optionen": {
+      "1": "数学运算",
+      "2": "显示计算历史",
+      "3": "删除计算历史",
+      "4": "更改语言",
+      "5": "退出"
+    },
+    "AuswahlPrompt": "选择: "
+  },
+  "Nachrichten": {
+    "KeineHistorie": "没有可用的计算历史记录。",
+    "HistorieGelöscht": "计算历史记录已删除。",
+    "BestaetigungLoeschen": "您确定要删除计算历史记录吗？",
+    "UngueltigeAuswahl": "无效选择。请重试。",
+    "SpracheGesetzt": "语言已设置为 {0}。"
+  }
+}

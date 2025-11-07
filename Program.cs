@@ -1,4 +1,14 @@
-﻿using Konsolenrechner_2._0;
+﻿// ============================================================================
+// Konsolenrechner 2.0 - Professional Console Calculator
+// ============================================================================
+// Copyright © 2025 jirikii. Alle Rechte vorbehalten.
+// 
+// Dieses Werk ist urheberrechtlich geschützt. Jede Verwertung, die nicht 
+// ausdrücklich vom Urheberrechtsgesetz zugelassen ist, bedarf der vorherigen
+// Zustimmung des Autors.
+// ============================================================================
+
+using Konsolenrechner_2._0;
 using System;
 using System.Collections.Generic;
 using System.IO;

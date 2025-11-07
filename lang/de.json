@@ -1,0 +1,20 @@
+{
+  "Hauptmenue": {
+    "Titel": "Hauptmenü — bitte wähle eine Option:",
+    "Optionen": {
+      "1": "Mathematische Operationen",
+      "2": "Rechenhistorie anzeigen",
+      "3": "Rechenhistorie löschen",
+      "4": "Sprache wechseln",
+      "5": "Beenden"
+    },
+    "AuswahlPrompt": "Auswahl: "
+  },
+  "Nachrichten": {
+    "KeineHistorie": "Keine Rechenhistorie vorhanden.",
+    "HistorieGelöscht": "Rechenhistorie gelöscht.",
+    "BestaetigungLoeschen": "Bist du sicher, dass du die Rechenhistorie löschen möchtest?",
+    "UngueltigeAuswahl": "Ungültige Auswahl. Bitte erneut versuchen.",
+    "SpracheGesetzt": "Sprache auf {0} gesetzt."
+  }
+}
