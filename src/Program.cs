@@ -117,8 +117,9 @@ namespace Konsolenrechner2
                     Console.WriteLine("(2) Schriftgröße ändern");
                     Console.WriteLine("(3) Sprache ändern");
                     Console.WriteLine("(4) Historie-Einstellungen");
-                    Console.WriteLine("(5) Einstellungen zurücksetzen");
-                    Console.WriteLine("(6) Zurück zum Hauptmenü");
+                    Console.WriteLine("(5) Farben zurücksetzen");
+                    Console.WriteLine("(6) Einstellungen zurücksetzen");
+                    Console.WriteLine("(7) Zurück zum Hauptmenü");
                     Console.Write("Auswahl: ");
 
                     var choice = (Console.ReadLine() ?? string.Empty).Trim();
@@ -141,15 +142,19 @@ namespace Konsolenrechner2
                     }
                     else if (choice == "5")
                     {
-                        ResetEinstellungen();
+                        SettingsManager.ResetColors();
                     }
                     else if (choice == "6")
+                    {
+                        ResetEinstellungen();
+                    }
+                    else if (choice == "7")
                     {
                         break; // Zurück zum Hauptmenü
                     }
                     else
                     {
-                        Console.WriteLine("❌ Ungültige Auswahl. Bitte 1–6 wählen.");
+                        Console.WriteLine("❌ Ungültige Auswahl. Bitte 1–7 wählen.");
                     }
                 }
                 catch (Exception ex)
@@ -191,14 +196,16 @@ namespace Konsolenrechner2
                 if (settingsManager.ChangeTheme(selectedTheme.Name))
                 {
                     settingsManager.Save();
-                    Console.WriteLine($"✅ Theme zu '{selectedTheme.Name}' geändert!");
+                    settingsManager.ApplyCurrentTheme(); // 🎨 Theme sofort anwenden!
+                    Console.WriteLine($"✅ Theme zu '{selectedTheme.Name}' geändert und angewendet!");
                 }
             }
             // Name eingegeben?
             else if (settingsManager.ChangeTheme(input))
             {
                 settingsManager.Save();
-                Console.WriteLine($"✅ Theme zu '{input}' geändert!");
+                settingsManager.ApplyCurrentTheme(); // 🎨 Theme sofort anwenden!
+                Console.WriteLine($"✅ Theme zu '{input}' geändert und angewendet!");
             }
             else
             {
@@ -304,6 +311,9 @@ namespace Konsolenrechner2
         {
             if (AskYesNo("🔄 Alle Einstellungen auf Standard zurücksetzen?"))
             {
+                // Farben zurücksetzen
+                SettingsManager.ResetColors();
+                
                 // Neue Standard-Einstellungen erstellen und speichern
                 var defaultSettings = SettingsManager.Load(); // Lädt Standard wenn keine Datei
                 File.Delete("config/settings.json"); // Alte Datei löschen
@@ -324,6 +334,10 @@ namespace Konsolenrechner2
         static void Main()
         {
             var matheMenu = new MatheMenue(historyManager);
+
+            // 🎨 Gespeichertes Theme beim Programmstart anwenden
+            Console.WriteLine("🎨 Lade gespeichertes Theme...");
+            settingsManager.ApplyCurrentTheme();
 
             try
             {

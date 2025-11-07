@@ -244,6 +244,86 @@ namespace Konsolenrechner2
         
         #endregion
 
+        #region Console Color Methods
+        
+        /// <summary>
+        /// Konvertiert einen Farbnamen-String zu ConsoleColor.
+        /// </summary>
+        /// <param name="colorName">Farbname (z.B. "black", "green", "white")</param>
+        /// <returns>Entsprechende ConsoleColor oder Gray als Fallback</returns>
+        public static ConsoleColor ParseColor(string colorName)
+        {
+            return colorName.ToLower() switch
+            {
+                "black" => ConsoleColor.Black,
+                "white" => ConsoleColor.White,
+                "red" => ConsoleColor.Red,
+                "green" => ConsoleColor.Green,
+                "blue" => ConsoleColor.Blue,
+                "yellow" => ConsoleColor.Yellow,
+                "cyan" => ConsoleColor.Cyan,
+                "magenta" => ConsoleColor.Magenta,
+                "gray" => ConsoleColor.Gray,
+                "grey" => ConsoleColor.Gray,  // Alternative Schreibweise
+                "darkblue" => ConsoleColor.DarkBlue,
+                "darkgreen" => ConsoleColor.DarkGreen,
+                "darkred" => ConsoleColor.DarkRed,
+                "darkcyan" => ConsoleColor.DarkCyan,
+                "darkmagenta" => ConsoleColor.DarkMagenta,
+                "darkyellow" => ConsoleColor.DarkYellow,
+                "darkgray" => ConsoleColor.DarkGray,
+                "darkgrey" => ConsoleColor.DarkGray,
+                _ => ConsoleColor.Gray  // Standard-Fallback
+            };
+        }
+        
+        /// <summary>
+        /// Wendet das aktuell ausgewählte Theme auf die Konsole an.
+        /// </summary>
+        /// <returns>True wenn Theme erfolgreich angewendet, False wenn Theme nicht gefunden</returns>
+        public bool ApplyCurrentTheme()
+        {
+            var theme = GetCurrentTheme();
+            if (theme != null)
+            {
+                Console.BackgroundColor = ParseColor(theme.BackgroundColor);
+                Console.ForegroundColor = ParseColor(theme.TextColor);
+                Console.Clear(); // Bildschirm leeren um neue Farben überall anzuzeigen
+                Console.WriteLine($"🎨 Theme '{theme.Name}' angewendet!");
+                return true;
+            }
+            else
+            {
+                Console.WriteLine($"❌ Theme '{SelectedTheme}' nicht gefunden!");
+                return false;
+            }
+        }
+        
+        /// <summary>
+        /// Wendet ein spezifisches Theme auf die Konsole an.
+        /// </summary>
+        /// <param name="themeName">Name des Themes</param>
+        /// <returns>True wenn erfolgreich angewendet</returns>
+        public bool ApplyTheme(string themeName)
+        {
+            if (ChangeTheme(themeName))
+            {
+                return ApplyCurrentTheme();
+            }
+            return false;
+        }
+        
+        /// <summary>
+        /// Setzt die Konsolen-Farben auf Standard zurück.
+        /// </summary>
+        public static void ResetColors()
+        {
+            Console.ResetColor();
+            Console.WriteLine("🔄 Konsolen-Farben zurückgesetzt.");
+        }
+        
+        #endregion
+
         #region Private Helper Methods
         
         /// <summary>
