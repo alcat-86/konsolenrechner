@@ -1,33 +1,33 @@
 {
-    "display": {
-        "fontSize": 16,
-        "consoleTitle": "Konsolenrechner2"
+  "display": {
+    "fontSize": 16,
+    "consoleTitle": "Konsolenrechner2"
+  },
+  "themes": [
+    {
+      "name": "dark",
+      "backgroundColor": "black",
+      "textColor": "grey"
     },
-    "themes": [
-        {
-            "name": "dark",
-            "backgroundColor": "black",
-            "textColor": "grey"
-        },
-        {
-            "name": "light",
-            "backgroundColor": "white",
-            "textColor": "black"
-        },
-        {
-            "name": "hacker",
-            "backgroundColor": "black",
-            "textColor": "green"
-        }
-    ],
-    "selectedTheme": "hacker",
-    "user": {
-        "language": "de",
-        "rememberLastLanguage": true
+    {
+      "name": "light",
+      "backgroundColor": "white",
+      "textColor": "black"
     },
-    "history": {
-        "maxEntries": 100,
-        "autoSave": true
-    },
-    "version": "3.0.0"
+    {
+      "name": "hacker",
+      "backgroundColor": "black",
+      "textColor": "green"
+    }
+  ],
+  "selectedTheme": "light",
+  "user": {
+    "language": "de",
+    "rememberLastLanguage": true
+  },
+  "history": {
+    "maxEntries": 100,
+    "autoSave": true
+  },
+  "version": "3.0.0"
 }
