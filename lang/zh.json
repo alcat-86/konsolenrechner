@@ -6,7 +6,8 @@
       "2": "显示计算历史",
       "3": "删除计算历史",
       "4": "更改语言",
-      "5": "退出"
+      "5": "设置",
+      "6": "退出"
     },
     "AuswahlPrompt": "选择: "
   },
@@ -16,5 +17,23 @@
     "BestaetigungLoeschen": "您确定要删除计算历史记录吗？",
     "UngueltigeAuswahl": "无效选择。请重试。",
     "SpracheGesetzt": "语言已设置为 {0}。"
+  },
+  "Einstellungen": {
+    "Titel": "设置 — 请选择一个选项:",
+    "Optionen": {
+      "1": "更改主题",
+      "2": "更改字体大小", 
+      "3": "更改语言",
+      "4": "历史记录设置",
+      "5": "重置设置",
+      "6": "返回主菜单"
+    },
+    "AktuellesTheme": "当前主题: {0}",
+    "ThemeGeaendert": "主题已更改为'{0}'！",
+    "VerfuegbareThemes": "可用主题:",
+    "SchriftgroesseAktuell": "当前字体大小: {0}",
+    "SchriftgroesseGeaendert": "字体大小已更改为{0}！",
+    "EinstellungenZurueckgesetzt": "设置已重置为默认值！",
+    "EinstellungenGespeichert": "设置已保存！"
   }
 }

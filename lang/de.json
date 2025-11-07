@@ -6,7 +6,8 @@
       "2": "Rechenhistorie anzeigen",
       "3": "Rechenhistorie löschen",
       "4": "Sprache wechseln",
-      "5": "Beenden"
+      "5": "Einstellungen",
+      "6": "Beenden"
     },
     "AuswahlPrompt": "Auswahl: "
   },
@@ -16,5 +17,23 @@
     "BestaetigungLoeschen": "Bist du sicher, dass du die Rechenhistorie löschen möchtest?",
     "UngueltigeAuswahl": "Ungültige Auswahl. Bitte erneut versuchen.",
     "SpracheGesetzt": "Sprache auf {0} gesetzt."
+  },
+  "Einstellungen": {
+    "Titel": "Einstellungen — bitte wähle eine Option:",
+    "Optionen": {
+      "1": "Theme ändern",
+      "2": "Schriftgröße ändern", 
+      "3": "Sprache ändern",
+      "4": "Historie-Einstellungen",
+      "5": "Einstellungen zurücksetzen",
+      "6": "Zurück zum Hauptmenü"
+    },
+    "AktuellesTheme": "Aktuelles Theme: {0}",
+    "ThemeGeaendert": "Theme zu '{0}' geändert!",
+    "VerfuegbareThemes": "Verfügbare Themes:",
+    "SchriftgroesseAktuell": "Aktuelle Schriftgröße: {0}",
+    "SchriftgroesseGeaendert": "Schriftgröße auf {0} geändert!",
+    "EinstellungenZurueckgesetzt": "Einstellungen auf Standard zurückgesetzt!",
+    "EinstellungenGespeichert": "Einstellungen gespeichert!"
   }
 }

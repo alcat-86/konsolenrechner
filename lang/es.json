@@ -6,7 +6,8 @@
       "2": "Mostrar Historial de Cálculo",
       "3": "Eliminar Historial de Cálculo",
       "4": "Cambiar Idioma",
-      "5": "Salir"
+      "5": "Configuración",
+      "6": "Salir"
     },
     "AuswahlPrompt": "Selección: "
   },
@@ -16,5 +17,23 @@
     "BestaetigungLoeschen": "¿Estás seguro de que deseas eliminar el historial de cálculo?",
     "UngueltigeAuswahl": "Selección inválida. Por favor, inténtalo de nuevo.",
     "SpracheGesetzt": "Idioma establecido en {0}."
+  },
+  "Einstellungen": {
+    "Titel": "Configuración — por favor selecciona una opción:",
+    "Optionen": {
+      "1": "Cambiar Tema",
+      "2": "Cambiar Tamaño de Fuente",
+      "3": "Cambiar Idioma",
+      "4": "Configuración del Historial", 
+      "5": "Restablecer Configuración",
+      "6": "Volver al Menú Principal"
+    },
+    "AktuellesTheme": "Tema Actual: {0}",
+    "ThemeGeaendert": "¡Tema cambiado a '{0}'!",
+    "VerfuegbareThemes": "Temas Disponibles:",
+    "SchriftgroesseAktuell": "Tamaño de Fuente Actual: {0}",
+    "SchriftgroesseGeaendert": "¡Tamaño de fuente cambiado a {0}!",
+    "EinstellungenZurueckgesetzt": "¡Configuración restablecida a predeterminada!",
+    "EinstellungenGespeichert": "¡Configuración guardada!"
   }
 }

@@ -6,7 +6,8 @@
       "2": "Show Calculation History",
       "3": "Delete Calculation History", 
       "4": "Change Language",
-      "5": "Exit"
+      "5": "Settings",
+      "6": "Exit"
     },
     "AuswahlPrompt": "Selection: "
   },
@@ -16,5 +17,23 @@
     "BestaetigungLoeschen": "Are you sure you want to delete the calculation history?",
     "UngueltigeAuswahl": "Invalid selection. Please try again.",
     "SpracheGesetzt": "Language set to {0}."
+  },
+  "Einstellungen": {
+    "Titel": "Settings — please select an option:",
+    "Optionen": {
+      "1": "Change Theme",
+      "2": "Change Font Size",
+      "3": "Change Language", 
+      "4": "History Settings",
+      "5": "Reset Settings",
+      "6": "Back to Main Menu"
+    },
+    "AktuellesTheme": "Current Theme: {0}",
+    "ThemeGeaendert": "Theme changed to '{0}'!",
+    "VerfuegbareThemes": "Available Themes:",
+    "SchriftgroesseAktuell": "Current Font Size: {0}",
+    "SchriftgroesseGeaendert": "Font size changed to {0}!",
+    "EinstellungenZurueckgesetzt": "Settings reset to default!",
+    "EinstellungenGespeichert": "Settings saved!"
   }
 }

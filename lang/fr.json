@@ -6,7 +6,8 @@
       "2": "Afficher l'Historique des Calculs",
       "3": "Supprimer l'Historique des Calculs",
       "4": "Changer de Langue",
-      "5": "Quitter"
+      "5": "Paramètres",
+      "6": "Quitter"
     },
     "AuswahlPrompt": "Sélection: "
   },
@@ -16,5 +17,23 @@
     "BestaetigungLoeschen": "Êtes-vous sûr de vouloir supprimer l'historique des calculs?",
     "UngueltigeAuswahl": "Sélection invalide. Veuillez réessayer.",
     "SpracheGesetzt": "Langue définie sur {0}."
+  },
+  "Einstellungen": {
+    "Titel": "Paramètres — veuillez sélectionner une option:",
+    "Optionen": {
+      "1": "Changer de Thème",
+      "2": "Changer la Taille de Police",
+      "3": "Changer de Langue",
+      "4": "Paramètres de l'Historique",
+      "5": "Réinitialiser les Paramètres", 
+      "6": "Retour au Menu Principal"
+    },
+    "AktuellesTheme": "Thème Actuel: {0}",
+    "ThemeGeaendert": "Thème changé pour '{0}'!",
+    "VerfuegbareThemes": "Thèmes Disponibles:",
+    "SchriftgroesseAktuell": "Taille de Police Actuelle: {0}",
+    "SchriftgroesseGeaendert": "Taille de police changée à {0}!",
+    "EinstellungenZurueckgesetzt": "Paramètres réinitialisés par défaut!",
+    "EinstellungenGespeichert": "Paramètres sauvegardés!"
   }
 }
