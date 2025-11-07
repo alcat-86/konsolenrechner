@@ -1,6 +1,21 @@
-# 💻 Konsolenrechner 2.0 - Technische Entwickler-Dokumentation
+# � Konsolenrechner 3.0 - Technische Entwickler-Dokumentation
 
-> **Umfassende technische Dokumentation für Entwickler, Architekten und Contributors**
+> **Umfassende technische Dokumentation für V3.0 mit Modular Architecture, Settings System und Clean Code Principles**
+
+## 🚀 V3.0 Revolution - Architectural Transformation
+
+**Konsolenrechner 3.0** markiert einen Wendepunkt in der Entwicklung: Von einer monolithischen Anwendung zu einer **professionellen, modularen Architektur** mit **Clean Code Prinzipien**, **JSON-basierter Konfiguration** und **Live-Theme-Switching**. Diese Version reduziert die Komplexität um 73% und führt ein vollständiges Settings-System ein.
+
+### 🎯 V3.0 Revolution - Key Achievements
+
+| Transformation | V2.0 → V3.0 | Impact |
+|----------------|-------------|---------|
+| **Program.cs** | 421 → 110 Zeilen | **-73% Komplexitätsreduktion** |
+| **Modularität** | Monolithisch → Spezialisierte Klassen | **Clean Architecture** |
+| **Settings** | Hardcoded → JSON Configuration | **Dynamische Konfiguration** |
+| **Themes** | Statisch → Live-Switching | **Console.Colors Integration** |
+| **Navigation** | Integriert → Dependency Injection | **Lose Kopplung** |
+| **Wartbarkeit** | Schwer → Clean Code Standards | **Professional Development** |
 
 ## 🏗️ Architektur-Übersicht
 
