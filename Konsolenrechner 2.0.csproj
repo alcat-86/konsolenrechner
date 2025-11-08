@@ -6,6 +6,19 @@
     <RootNamespace>Konsolenrechner_2._0</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Generate XML documentation file from XML comments -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Konsolenrechner2.xml</DocumentationFile>
   </PropertyGroup>
+
+  <!-- Exclude other project/test folders from implicit compile items -->
+  <ItemGroup>
+    <Compile Remove="Konsolenrechner.UnitTests\**\*.cs" />
+    <Compile Remove="Konsolenrechner.Tests\**\*.cs" />
+    <Compile Remove="FunctionTests\**\*.cs" />
+    <Compile Remove="**\*.Tests.cs" />
+    <None Remove="Konsolenrechner.UnitTests\**\*" />
+    <None Remove="Konsolenrechner.Tests\**\*" />
+  </ItemGroup>
 
 </Project>
