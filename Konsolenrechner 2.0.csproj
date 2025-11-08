@@ -6,12 +6,21 @@
     <RootNamespace>Konsolenrechner_2._0</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Generate XML documentation file from XML comments -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Konsolenrechner2.xml</DocumentationFile>
+    <!-- Prevent duplicate assembly attributes when project contains manual AssemblyInfo -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
+  <!-- Exclude other project/test folders from implicit compile items -->
   <ItemGroup>
-    <!-- Exclude test sources residing in the subfolder from being compiled into the main project -->
+    <Compile Remove="Konsolenrechner.UnitTests\**\*.cs" />
     <Compile Remove="Konsolenrechner.Tests\**\*.cs" />
-    <None Remove="Konsolenrechner.Tests\**\*.*" />
+    <Compile Remove="FunctionTests\**\*.cs" />
+    <Compile Remove="**\*.Tests.cs" />
+    <None Remove="Konsolenrechner.UnitTests\**\*" />
+    <None Remove="Konsolenrechner.Tests\**\*" />
   </ItemGroup>
 
 </Project>
