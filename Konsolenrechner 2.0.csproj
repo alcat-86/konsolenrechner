@@ -8,10 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Include all C# files under src/ explicitly to avoid picking up stray test files in other folders -->
   <ItemGroup>
-    <!-- Exclude test sources residing in the subfolder from being compiled into the main project -->
-    <Compile Remove="Konsolenrechner.Tests\**\*.cs" />
-    <None Remove="Konsolenrechner.Tests\**\*.*" />
+    <Compile Include="src\**\*.cs" />
+    <None Include="config\**\*" />
   </ItemGroup>
 
 </Project>
