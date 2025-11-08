@@ -1,10 +1,14 @@
-namespace Konsolenrechner.UnitTests;
+using Xunit;
+using Konsolenrechner2;
 
-public class UnitTest1
+namespace Konsolenrechner.UnitTests
 {
-    [Fact]
-    public void Test1()
+    public class UnitTest1
     {
-
+        [Fact]
+        public void Addiere_Works()
+        {
+            Assert.Equal(8, Rechner.Addiere(5, 3));
+        }
     }
 }
