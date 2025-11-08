@@ -8,10 +8,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <!-- Include all C# files under src/ explicitly to avoid picking up stray test files in other folders -->
-  <ItemGroup>
-    <Compile Include="src\**\*.cs" />
-    <None Include="config\**\*" />
-  </ItemGroup>
-
 </Project>
