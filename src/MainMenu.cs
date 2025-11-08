@@ -105,7 +105,7 @@ namespace Konsolenrechner2
                         Logger.Default.Add($"Unbehandelte Exception im Hauptmenü: {ex}");
                     }
                 }
-                
+
                 return true; // Normales Ende
             }
             catch (Exception fatal)
@@ -129,9 +129,8 @@ namespace Konsolenrechner2
             Console.WriteLine("(1) Mathematische Operationen (grundlegende und erweiterte Funktionen)");
             Console.WriteLine("(2) Rechenhistorie anzeigen");
             Console.WriteLine("(3) Rechenhistorie löschen");
-            Console.WriteLine("(4) Sprache wechseln");
-            Console.WriteLine("(5) Einstellungen");
-            Console.WriteLine("(6) Beenden");
+            Console.WriteLine("(4) Einstellungen");
+            Console.WriteLine("(5) Beenden");
             Console.Write("Auswahl: ");
         }
         
@@ -160,9 +159,8 @@ namespace Konsolenrechner2
                 "1" => HandleMathOperations(),
                 "2" => HandleShowHistory(),
                 "3" => HandleDeleteHistory(),
-                "4" => HandleChangeLanguage(),
-                "5" => HandleSettings(),
-                "6" => HandleExit(),
+                "4" => HandleSettings(),
+                "5" => HandleExit(),
                 _ => HandleInvalidChoice()
             };
         }
@@ -192,7 +190,7 @@ namespace Konsolenrechner2
         /// <summary>
         /// Behandelt Löschen der Rechenhistorie.
         /// </summary>
-        private bool HandleDeleteHistory()
+     private bool HandleDeleteHistory()
         {
             if (AskYesNo("Bist du sicher, dass du die Rechenhistorie löschen möchtest?"))
             {
@@ -204,18 +202,7 @@ namespace Konsolenrechner2
                 Console.WriteLine("Löschen abgebrochen.");
             }
             return true; // Im Menü bleiben
-        }
-        
-        /// <summary>
-        /// Behandelt Sprachwechsel.
-        /// </summary>
-        private bool HandleChangeLanguage()
-        {
-            Console.WriteLine("🌐 Sprachwechsel:");
-            Console.WriteLine("Diese Funktion wird über das Einstellungsmenü (Option 5) verwaltet.");
-            Console.WriteLine("Dort finden Sie die vollständige Sprachauswahl.");
-            return true; // Im Menü bleiben
-        }
+        } 
         
         /// <summary>
         /// Behandelt Einstellungsmenü.
@@ -241,7 +228,7 @@ namespace Konsolenrechner2
         /// </summary>
         private bool HandleInvalidChoice()
         {
-            Console.WriteLine("Ungültige Auswahl. Bitte 1–6 wählen.");
+            Console.WriteLine("Ungültige Auswahl. Bitte 1–5 wählen.");
             return true; // Im Menü bleiben
         }
         
