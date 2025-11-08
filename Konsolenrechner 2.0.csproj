@@ -20,9 +20,5 @@
     <None Remove="Konsolenrechner.UnitTests\**\*" />
     <None Remove="Konsolenrechner.Tests\**\*" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Konsolenrechner.UnitTests\HistoryManagerTests.cs" />
-    <Compile Include="Konsolenrechner.UnitTests\RechnerTests.cs" />
-  </ItemGroup>
 
 </Project>
