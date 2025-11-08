@@ -433,3 +433,42 @@ Mathemenü — bitte wähle eine Option:
 - **Tests**: Unit-Tests für `Rechner`, Integrationstests für `HistoryManager`
 
 **© 2025 jirikii. Professional Open Source Calculator.**
+
+## 🧪 Testing
+
+Das Projekt verwendet ein dediziertes xUnit Testprojekt `Konsolenrechner.UnitTests` im Repository-Root. Die Tests decken Kernfunktionalität ab (z. B. `Rechner`-Methoden, `HistoryManager`) und sind so ausgelegt, dass sie unabhängig vom Benutzerkontext laufen.
+
+- Testprojekt-Pfad: `Konsolenrechner.UnitTests/Konsolenrechner.UnitTests.csproj`
+- Testfälle: `RechnerTests.cs`, `HistoryManagerTests.cs`, weitere Tests im Ordner `Konsolenrechner.UnitTests/`
+
+Empfohlene Befehle:
+
+```bash
+# Tests im Testprojekt ausführen
+dotnet test Konsolenrechner.UnitTests/Konsolenrechner.UnitTests.csproj
+
+# Nur bauen
+dotnet build "Konsolenrechner 2.0.csproj"
+```
+
+Test-Konventionen und Hinweise:
+- Neue Tests bitte im Testprojekt anlegen und das Namensschema `*Tests.cs` verwenden.
+- Tests, die Dateisystemzugriffe vornehmen (z. B. `HistoryManager`), sollten eigene temporäre Verzeichnisse verwenden und diese in Cleanup-Methoden entfernen.
+- Tests sollten deterministisch sein — keine Abhängigkeit von lokaler Konfiguration oder externen Diensten.
+
+## 🧹 Repository Aufräumhinweise
+
+- `bin/`, `obj/` und IDE-Caches (`.vs/`) sind in `.gitignore` gelistet.
+- Lokal aufräumen mit:
+
+```powershell
+# PowerShell
+Remove-Item -Recurse -Force .\bin, .\obj, .\.vs -ErrorAction SilentlyContinue
+
+# oder dotnet clean
+ dotnet clean
+```
+
+---
+
+(Weitere Details siehe README.md)
